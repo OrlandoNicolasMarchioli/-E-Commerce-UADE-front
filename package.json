@@ -13,10 +13,13 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.13.0",
     "@rolldown/binding-win32-x64-msvc": "^1.2.14",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4"
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.4",
+    "redux-persist": "^6.0.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",

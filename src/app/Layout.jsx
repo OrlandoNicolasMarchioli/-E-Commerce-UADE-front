@@ -14,6 +14,7 @@ const FOOTER_COLUMNS = [
   { heading: 'Account', links: [
     { label: 'Sign in', href: '/login' }, { label: 'Sign up', href: '/register' },
     { label: 'My orders', href: '/my-orders' },
+    { label: 'Mis publicaciones', href: '/my-products' },
   ] },
   { heading: 'UADE E-Commerce', links: [{ label: 'Aplicaciones Interactivas · 2C-2026' }] },
 ];

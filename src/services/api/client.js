@@ -39,7 +39,10 @@ async function request(method, path, { body, params, auth = true } = {}) {
     });
   }
 
-  const headers = { 'Content-Type': 'application/json' };
+  // FormData (subida de fotos): el navegador arma solo el Content-Type
+  // multipart con su "boundary", así que no hay que ponerlo ni convertir a JSON.
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+  const headers = isFormData ? {} : { 'Content-Type': 'application/json' };
 
   if (auth) {
     const token = getToken();
@@ -50,7 +53,7 @@ async function request(method, path, { body, params, auth = true } = {}) {
     method,
     headers,
     // Only include a body for methods that allow one
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body === undefined || isFormData ? body : JSON.stringify(body),
   });
 
   if (!response.ok) {

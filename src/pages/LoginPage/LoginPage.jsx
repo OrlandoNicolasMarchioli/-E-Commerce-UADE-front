@@ -52,10 +52,6 @@ const LoginPage = () => {
   return (
     <div className="p2-auth">
       <div className="ui-auth-card">
-        <p className="p2-demo-note">
-          Modo demostración: datos de /public/data/, sin autenticación real.
-        </p>
-
         <h1>Iniciar sesión</h1>
 
         <form

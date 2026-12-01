@@ -10,8 +10,9 @@ import ToastContainer, { useToast } from '../../components/overlays/Toast/ToastC
 import Button from '../../components/primitives/Button/Button';
 import { useAsync } from '../../hooks/useAsync';
 import { getProductDetail } from '../../services';
+import { useDispatch } from 'react-redux';
 import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext';
+import { addToCart } from '../../features/cart/cartSlice';
 import './ProductDetailPage.css';
 
 const average = (reviews) => reviews.length
@@ -20,8 +21,8 @@ const average = (reviews) => reviews.length
 const ProductDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
-  const { addItem } = useCart();
+  const dispatch = useDispatch();
+  const { isAuthenticated, user } = useAuth();
   const { toasts, show, dismiss } = useToast();
   const load = useCallback(() => getProductDetail(id), [id]);
   const { data, error, loading, reload } = useAsync(load);
@@ -45,13 +46,17 @@ const ProductDetailPage = () => {
       return false;
     }
     try {
-      await addItem(product.id, quantity);
-      // Anunciamos éxito únicamente tras actualizar el carrito simulado.
+      // POST /api/cart/items: se guarda en la base. unwrap() hace que un
+      // rechazo del thunk (sin stock, 401, etc.) caiga en el catch.
+      await dispatch(addToCart({ userId: user.id, productId: product.id, quantity })).unwrap();
+      // Anunciamos éxito únicamente cuando el backend confirmó el cambio.
       show({ variant: 'success', title: 'Agregado al carrito',
         description: `${quantity} × ${product.name}` });
       return true;
     } catch (e) {
-      show({ variant: 'error', title: 'No se pudo agregar al carrito', description: e.message });
+      // unwrap() lanza el valor de rejectWithValue: un string con el mensaje.
+      const description = typeof e === 'string' ? e : e?.message;
+      show({ variant: 'error', title: 'No se pudo agregar al carrito', description });
       return false;
     }
   };

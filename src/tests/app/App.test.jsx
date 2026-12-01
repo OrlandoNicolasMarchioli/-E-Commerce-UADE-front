@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../../App';
 import { AuthProvider } from '../../context/AuthContext';
 import { CartProvider } from '../../context/CartContext';
+import { Provider } from 'react-redux';
+import { createAppStore } from '../../app/store';
 import { stubDataFetch } from '../../test/mockDataFetch';
 
 beforeEach(() => {
@@ -20,7 +22,9 @@ const settleHome = async () => {
 const renderAt = (path) =>
   render(
     <MemoryRouter initialEntries={[path]}>
+      <Provider store={createAppStore()}>
       <AuthProvider><CartProvider><App /></CartProvider></AuthProvider>
+    </Provider>
     </MemoryRouter>,
   );
 

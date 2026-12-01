@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   fetchCartRequest,
   addCartItemRequest,
+  updateCartItemRequest,
   removeCartItemRequest,
   clearCartRequest,
 } from '../../services/cartApi';
@@ -46,6 +47,19 @@ export const addToCart = createAsyncThunk(
   },
 );
 
+// Cambia la cantidad de un producto que ya está en el carrito (botones +/-).
+// El backend valida stock y devuelve el carrito completo.
+export const updateCartQuantity = createAsyncThunk(
+  'cart/updateCartQuantity',
+  async ({ userId, productId, quantity }, { rejectWithValue }) => {
+    try {
+      return await updateCartItemRequest(userId, productId, quantity);
+    } catch (error) {
+      return rejectWithValue(toMessage(error));
+    }
+  },
+);
+
 // Quita un producto. El DELETE responde 204 sin cuerpo, así que volvemos a
 // pedir el carrito para tener el total recalculado por el backend.
 export const remFromCart = createAsyncThunk(
@@ -81,11 +95,15 @@ const cartSlice = createSlice({
   reducers: {
     // Para el logout: no queremos que el próximo usuario vea este carrito.
     resetCart: () => initialState,
+    // Para ocultar el cartel de error cuando el usuario lo cierra o reintenta.
+    clearCartError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
-    // Los cuatro thunks devuelven un CartResponseDTO, así que comparten
+    // Todos los thunks devuelven un CartResponseDTO, así que comparten
     // el mismo manejo de pending / fulfilled / rejected.
-    [fetchCart, addToCart, remFromCart, emptyCart].forEach((thunk) => {
+    [fetchCart, addToCart, updateCartQuantity, remFromCart, emptyCart].forEach((thunk) => {
       builder
         .addCase(thunk.pending, (state) => {
           state.status = 'loading';
@@ -96,6 +114,8 @@ const cartSlice = createSlice({
           state.cart = action.payload ?? EMPTY_CART;
         })
         .addCase(thunk.rejected, (state, action) => {
+          // Si falla una modificación (ej. sin stock) el carrito anterior
+          // sigue siendo válido: solo guardamos el error para mostrarlo.
           state.status = 'failed';
           state.error = action.payload ?? action.error.message;
         });
@@ -103,7 +123,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { resetCart } = cartSlice.actions;
+export const { resetCart, clearCartError } = cartSlice.actions;
 
 // ---------- Selectores ----------
 export const selectCart = (state) => state.cart.cart;

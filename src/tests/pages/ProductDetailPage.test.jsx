@@ -4,7 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import ProductDetailPage from '../../pages/ProductDetailPage/ProductDetailPage';
 import { AuthProvider } from '../../context/AuthContext';
-import { CartProvider } from '../../context/CartContext';
 import { Provider } from 'react-redux';
 import { createAppStore } from '../../app/store';
 import { stubDataFetch } from '../../test/mockDataFetch';
@@ -21,12 +20,12 @@ const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
 const renderAt = (path) =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Provider store={createAppStore()}><AuthProvider><CartProvider>
+      <Provider store={createAppStore()}><AuthProvider>
         <Routes>
           <Route path="/products/:id" element={<ProductDetailPage />} />
           <Route path="*" element={<Where />} />
         </Routes>
-      </CartProvider></AuthProvider></Provider>
+      </AuthProvider></Provider>
     </MemoryRouter>,
   );
 

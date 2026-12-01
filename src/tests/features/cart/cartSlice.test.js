@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createAppStore } from '../../../app/store';
 import {
-  addToCart, emptyCart, fetchCart, remFromCart, resetCart,
+  addToCart, emptyCart, fetchCart, remFromCart, resetCart, updateCartQuantity,
   selectCartCount, selectCartError, selectCartStatus,
 } from '../../../features/cart/cartSlice';
 
@@ -68,6 +68,19 @@ describe('cartSlice', () => {
     expect(result.meta.requestStatus).toBe('rejected');
     expect(selectCartError(store.getState())).toBe('Stock insuficiente');
     expect(selectCartCount(store.getState())).toBe(1);
+  });
+
+  it('updateCartQuantity hace PUT con la cantidad nueva y usa el carrito que devuelve', async () => {
+    const store = createAppStore();
+    fetchMock.mockResolvedValueOnce(ok(cartDto([item(4, 3, 20)])));
+
+    await store.dispatch(updateCartQuantity({ userId: 1, productId: 4, quantity: 3 }));
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`${API}/cart/items/4?userId=1`);
+    expect(init.method).toBe('PUT');
+    expect(JSON.parse(init.body)).toEqual({ quantity: 3 });
+    expect(selectCartCount(store.getState())).toBe(3);
   });
 
   it('remFromCart hace DELETE y vuelve a pedir el carrito para tener el total actualizado', async () => {

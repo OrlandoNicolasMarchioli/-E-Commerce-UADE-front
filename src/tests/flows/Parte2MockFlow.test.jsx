@@ -1,89 +1,182 @@
 import { beforeEach, expect, it } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
 import App from '../../App';
 import { AuthProvider } from '../../context/AuthContext';
-import { CartProvider } from '../../context/CartContext';
-import { Provider } from 'react-redux';
 import { createAppStore } from '../../app/store';
 import { stubDataFetch } from '../../test/mockDataFetch';
 import { clearMockCache } from '../../services/api/mockClient';
 
+// Flujo del carrito y la compra contra un backend falso: los productos siguen
+// saliendo de /public/data, pero /api/cart y /api/orders responden como el
+// backend real (CartResponseDTO / OrderResponseDTO).
+
+const USER = { id: 7, firstName: 'Ana', lastName: 'Gómez', email: 'ana@uade.edu.ar', role: 'USER' };
+const NOTEBOOK = { productId: 1, productName: 'Notebook Lenovo IdeaPad 15"', unitPrice: 950000 };
+const API = 'http://localhost:8080/api';
+
+let fetchMock;
+let backend;
+
+const json = (body, status = 200) => ({ ok: true, status, json: async () => body });
+const noContent = () => ({ ok: true, status: 204, json: async () => null });
+const fail = (status, message) => ({ ok: false, status, json: async () => ({ message }) });
+
+const cartDto = () => {
+  const items = backend.items.map((item) => ({ ...item, subtotal: item.unitPrice * item.quantity }));
+  return { id: 1, userId: USER.id, items, total: items.reduce((sum, i) => sum + i.subtotal, 0) };
+};
+
+// Simula CartController y OrderController, guardando el carrito en memoria.
+const fakeBackend = async (url, init = {}) => {
+  const { pathname } = new URL(url);
+  const method = init.method ?? 'GET';
+  const body = init.body ? JSON.parse(init.body) : null;
+  backend.calls.push({ method, pathname, body });
+
+  if (backend.failWith) return fail(...backend.failWith);
+  if (pathname === '/api/cart' && method === 'GET') return json(cartDto());
+  if (pathname === '/api/cart' && method === 'DELETE') { backend.items = []; return noContent(); }
+  if (pathname === '/api/cart/items' && method === 'POST') {
+    const old = backend.items.find((i) => i.productId === body.productId);
+    if (old) old.quantity += body.quantity;
+    else backend.items.push({ ...NOTEBOOK, productId: body.productId, quantity: body.quantity });
+    return json(cartDto(), 201);
+  }
+  const item = pathname.match(/^\/api\/cart\/items\/(\d+)$/);
+  if (item && method === 'PUT') {
+    backend.items.find((i) => i.productId === Number(item[1])).quantity = body.quantity;
+    return json(cartDto());
+  }
+  if (item && method === 'DELETE') {
+    backend.items = backend.items.filter((i) => i.productId !== Number(item[1]));
+    return noContent();
+  }
+  if (pathname === '/api/orders' && method === 'POST') {
+    backend.order = { ...cartDto(), id: 42, orderDate: '2026-11-30T10:00:00', status: 'PENDING' };
+    backend.items = [];
+    return json(backend.order, 201);
+  }
+  if (pathname === '/api/orders/42' && method === 'GET') return json(backend.order);
+  return fail(404, 'No encontrado');
+};
+
 beforeEach(() => {
   localStorage.clear();
   clearMockCache();
-  stubDataFetch();
+  backend = { items: [], calls: [], order: null, failWith: null };
+  fetchMock = stubDataFetch();
+  const serveData = fetchMock.getMockImplementation();
+  fetchMock.mockImplementation((url, init) =>
+    String(url).startsWith(API) ? fakeBackend(String(url), init) : serveData(url));
 });
+
+const login = () => {
+  localStorage.setItem('auth_user', JSON.stringify(USER));
+  localStorage.setItem('auth_token', 'jwt.de.prueba');
+};
 
 const renderRoute = (path) => render(
   <MemoryRouter initialEntries={[path]}>
     <Provider store={createAppStore()}>
-      <AuthProvider><CartProvider><App /></CartProvider></AuthProvider>
+      <AuthProvider><App /></AuthProvider>
     </Provider>
   </MemoryRouter>,
 );
 
-it('la ruta /cart sin sesión demostrativa redirige al login', () => {
+const callsTo = (method, pathname) =>
+  backend.calls.filter((c) => c.method === method && c.pathname === pathname);
+
+it('la ruta /cart sin sesión redirige al login', () => {
   renderRoute('/cart');
   expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toBeInTheDocument();
 });
 
-it('usuario agrega al carrito: el detalle llama a POST /api/cart/items', async () => {
-  const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('auth_user', JSON.stringify(users[0]));
-  // Los JSON siguen saliendo de /public/data; el carrito va al backend (simulado acá).
-  const fetchMock = stubDataFetch();
-  const serveData = fetchMock.getMockImplementation();
-  fetchMock.mockImplementation(async (url) => {
-    if (!String(url).startsWith('http://localhost:8080/api/cart')) return serveData(url);
-    return { ok: true, status: 201, json: async () => ({
-      id: 1, userId: users[0].id, total: 950000,
-      items: [{ productId: 1, productName: 'Notebook', quantity: 1, unitPrice: 950000, subtotal: 950000 }],
-    }) };
-  });
+it('al iniciar con sesión, el contador de la navbar sale del carrito de la base', async () => {
+  login();
+  backend.items = [{ ...NOTEBOOK, quantity: 3 }];
+  renderRoute('/');
+  expect(await screen.findByRole('button', { name: 'Cart (3 items)' })).toBeInTheDocument();
+});
+
+it('agregar desde el detalle hace POST y actualiza el contador', async () => {
+  login();
   const user = userEvent.setup();
   renderRoute('/products/1');
   expect(await screen.findByRole('heading', { name: /Notebook Lenovo/ })).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Add to cart' }));
-  expect(await screen.findByText('Agregado al carrito')).toBeInTheDocument();
 
-  const [url, init] = fetchMock.mock.calls.find(([u]) => String(u).includes('/api/cart/items'));
-  expect(url).toBe(`http://localhost:8080/api/cart/items?userId=${users[0].id}`);
-  expect(init.method).toBe('POST');
-  expect(JSON.parse(init.body)).toEqual({ productId: 1, quantity: 1 });
+  await user.click(screen.getByRole('button', { name: 'Add to cart' }));
+
+  expect(await screen.findByText('Agregado al carrito')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Cart (1 items)' })).toBeInTheDocument();
+  expect(callsTo('POST', '/api/cart/items')[0].body).toEqual({ productId: 1, quantity: 1 });
 });
 
 it('si el backend rechaza el agregado, muestra el error y no confirma', async () => {
-  const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('auth_user', JSON.stringify(users[0]));
-  const fetchMock = stubDataFetch();
-  const serveData = fetchMock.getMockImplementation();
-  fetchMock.mockImplementation(async (url) => String(url).includes('/api/cart')
-    ? { ok: false, status: 401, json: async () => ({ message: 'Se requiere autenticación' }) }
-    : serveData(url));
+  login();
   const user = userEvent.setup();
   renderRoute('/products/1');
   expect(await screen.findByRole('heading', { name: /Notebook Lenovo/ })).toBeInTheDocument();
+  backend.failWith = [409, 'Stock insuficiente'];
+
   await user.click(screen.getByRole('button', { name: 'Add to cart' }));
-  expect(await screen.findByText('Se requiere autenticación')).toBeInTheDocument();
+
+  expect(await screen.findByText('Stock insuficiente')).toBeInTheDocument();
   expect(screen.queryByText('Agregado al carrito')).not.toBeInTheDocument();
 });
 
-it('usuario mock confirma una compra simulada desde el carrito', async () => {
-  const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('auth_user', JSON.stringify(users[0]));
-  // La página del carrito y el checkout todavía usan el carrito simulado (CartContext).
-  localStorage.setItem(`uade_mock_cart_${users[0].id}`, JSON.stringify({
-    id: users[0].id, userId: users[0].id, total: 950000,
-    items: [{ productId: 1, productName: 'Notebook', quantity: 1, unitPrice: 950000, subtotal: 950000 }],
-  }));
+it('la página del carrito muestra lo guardado y permite cambiar la cantidad', async () => {
+  login();
+  backend.items = [{ ...NOTEBOOK, quantity: 1 }];
   const user = userEvent.setup();
-  renderRoute('/');
-  await user.click(await screen.findByRole('button', { name: /Cart \(1 items\)/ }));
-  expect(await screen.findByRole('heading', { name: 'Carrito' })).toBeInTheDocument();
+  renderRoute('/cart');
+  const item = (await screen.findByText(NOTEBOOK.productName)).closest('.ui-cart-item');
+
+  await user.click(within(item).getByRole('button', { name: 'Increase' }));
+
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Cart (2 items)' })).toBeInTheDocument());
+  expect(callsTo('PUT', '/api/cart/items/1')[0].body).toEqual({ quantity: 2 });
+});
+
+it('eliminar un ítem hace DELETE y deja el carrito vacío', async () => {
+  login();
+  backend.items = [{ ...NOTEBOOK, quantity: 2 }];
+  const user = userEvent.setup();
+  renderRoute('/cart');
+  await screen.findByText(NOTEBOOK.productName);
+
+  await user.click(screen.getByRole('button', { name: /Remove/ }));
+
+  expect(await screen.findByText('Tu carrito está vacío')).toBeInTheDocument();
+  expect(callsTo('DELETE', '/api/cart/items/1')).toHaveLength(1);
+});
+
+it('vaciar el carrito hace DELETE /api/cart', async () => {
+  login();
+  backend.items = [{ ...NOTEBOOK, quantity: 2 }];
+  const user = userEvent.setup();
+  renderRoute('/cart');
+  await screen.findByText(NOTEBOOK.productName);
+
+  await user.click(screen.getByRole('button', { name: 'Vaciar carrito' }));
+
+  expect(await screen.findByText('Tu carrito está vacío')).toBeInTheDocument();
+  expect(callsTo('DELETE', '/api/cart')).toHaveLength(1);
+});
+
+it('confirmar la compra hace POST /api/orders y muestra el detalle de la orden', async () => {
+  login();
+  backend.items = [{ ...NOTEBOOK, quantity: 1 }];
+  const user = userEvent.setup();
+  renderRoute('/cart');
+  await screen.findByText(NOTEBOOK.productName);
+
   await user.click(screen.getByRole('button', { name: 'Confirm purchase' }));
   await user.click(screen.getByRole('button', { name: 'Confirm', exact: true }));
-  await waitFor(() => expect(screen.getByRole('heading', { name: /Detalle de compra/ })).toBeInTheDocument());
-  expect(localStorage.getItem(`uade_mock_orders_${users[0].id}`)).toContain('PENDING');
+
+  expect(await screen.findByRole('heading', { name: /Detalle de compra/ })).toBeInTheDocument();
+  expect(callsTo('POST', '/api/orders')).toHaveLength(1);
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Cart (0 items)' })).toBeInTheDocument());
 });

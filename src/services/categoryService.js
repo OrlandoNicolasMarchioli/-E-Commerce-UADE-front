@@ -1,15 +1,10 @@
-import { getJson } from './api/mockClient';
-import { ApiError } from './api/client';
+import { http } from './api/client';
+import { CATEGORIES } from './api/endpoints';
 
-/** GET /api/category --> lista de CategoryResponseDTO. */
-export async function getCategories() {
-  return getJson('category');
-}
+// Llamadas reales a CategoryController (/api/category). Las lecturas son públicas.
 
-/** GET /api/category/{id} --> CategoryResponseDTO. Lanza ApiError 404 si no existe. */
-export async function getCategoryById(id) {
-  const categories = await getJson('category');
-  const category = categories.find((c) => c.id === Number(id));
-  if (!category) throw new ApiError(404, `Categoría ${id} no encontrada`);
-  return category;
-}
+/** GET /api/category → lista de CategoryResponseDTO. */
+export const getCategories = () => http.get(CATEGORIES.BASE, { auth: false });
+
+/** GET /api/category/{id} → CategoryResponseDTO. Lanza ApiError 404 si no existe. */
+export const getCategoryById = (id) => http.get(CATEGORIES.BY_ID(id), { auth: false });

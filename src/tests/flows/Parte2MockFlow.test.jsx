@@ -7,15 +7,13 @@ import App from '../../App';
 import { AuthProvider } from '../../context/AuthContext';
 import { createAppStore } from '../../app/store';
 import { stubDataFetch } from '../../test/mockDataFetch';
-import { clearMockCache } from '../../services/api/mockClient';
 
-// Flujo del carrito y la compra contra un backend falso: los productos siguen
-// saliendo de /public/data, pero /api/cart y /api/orders responden como el
-// backend real (CartResponseDTO / OrderResponseDTO).
+// Flujo del carrito y la compra contra un backend falso: el catálogo lo responde
+// stubDataFetch y /api/cart y /api/orders se simulan acá, con los mismos DTOs
+// que el backend real (CartResponseDTO / OrderResponseDTO).
 
 const USER = { id: 7, firstName: 'Ana', lastName: 'Gómez', email: 'ana@uade.edu.ar', role: 'USER' };
 const NOTEBOOK = { productId: 1, productName: 'Notebook Lenovo IdeaPad 15"', unitPrice: 950000 };
-const API = 'http://localhost:8080/api';
 
 let fetchMock;
 let backend;
@@ -65,12 +63,12 @@ const fakeBackend = async (url, init = {}) => {
 
 beforeEach(() => {
   localStorage.clear();
-  clearMockCache();
   backend = { items: [], calls: [], order: null, failWith: null };
   fetchMock = stubDataFetch();
   const serveData = fetchMock.getMockImplementation();
+  // /api/cart y /api/orders los maneja fakeBackend; el catálogo, el backend falso común.
   fetchMock.mockImplementation((url, init) =>
-    String(url).startsWith(API) ? fakeBackend(String(url), init) : serveData(url));
+    /\/api\/(cart|orders)/.test(String(url)) ? fakeBackend(String(url), init) : serveData(url, init));
 });
 
 const login = () => {

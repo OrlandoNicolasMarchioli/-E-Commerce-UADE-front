@@ -1,83 +1,90 @@
-import { getJson } from './api/mockClient';
-import { ApiError } from './api/client';
-import { getReviewsWithAuthors } from './reviewService';
+import { http, ApiError } from './api/client';
+import { PRODUCTS } from './api/endpoints';
+import { getReviewsByProduct, getReviewsWithAuthors } from './reviewService';
 
-/** GET /api/products → lista de ProductResponseDTO. */
-export async function getProducts() {
-  return getJson('products');
-}
+// Llamadas reales a ProductController y ProductImageController (/api/products).
+// Las lecturas del catálogo son públicas: van sin token (auth: false) para que
+// un token vencido no moleste a quien solo está mirando productos.
+const PUBLIC = { auth: false };
+
+// Los ids vienen de la URL: si no son números, ni preguntamos al backend
+// (respondería 400) y devolvemos directamente "no encontrado".
+const assertValidId = (id) => {
+  if (!/^\d+$/.test(String(id))) throw new ApiError(404, `Producto ${id} no encontrado`);
+};
+
+// Orden alfabético como pide la consigna. El backend ya los manda ordenados
+// (findAllByOrderByNameAsc); lo repetimos acá para listas filtradas o combinadas.
+const byName = (a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' });
+
+/** GET /api/products → lista de ProductResponseDTO, en orden alfabético. */
+export const getProducts = () => http.get(PRODUCTS.BASE, PUBLIC);
 
 /** GET /api/products/{id} → ProductResponseDTO. Lanza ApiError 404 si no existe. */
 export async function getProductById(id) {
-  const products = await getJson('products');
-  const product = products.find((p) => p.id === Number(id));
-  if (!product) throw new ApiError(404, `Producto ${id} no encontrado`);
-  return product;
+  assertValidId(id);
+  return http.get(PRODUCTS.BY_ID(id), PUBLIC);
 }
 
 /** GET /api/products/category/{categoryId} → productos de esa categoría. */
-export async function getProductsByCategory(categoryId) {
-  const products = await getJson('products');
-  return products.filter((p) => p.category.id === Number(categoryId));
-}
+export const getProductsByCategory = (categoryId) =>
+  http.get(PRODUCTS.BY_CATEGORY(categoryId), PUBLIC);
+
+/** GET /api/products/{productId}/images → imágenes ordenadas por imageOrder. */
+export const getProductImages = (productId) =>
+  http.get(PRODUCTS.IMAGES(productId), PUBLIC);
+
+// Promedio con un decimal, o null si no hay reseñas.
+const averageOf = (reviews) => {
+  if (!reviews.length) return null;
+  const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+  return Math.round((total / reviews.length) * 10) / 10;
+};
 
 /**
- * GET /api/products/{productId}/images → imágenes del producto, ordenadas por imageOrder.
- * El JSON trae todas las imágenes juntas, por eso se filtra por productId.
+ * Agrega a cada producto lo que muestra la ProductCard: imágenes, puntaje
+ * promedio y cantidad de reseñas. Si fallan las imágenes o reseñas de un
+ * producto, la card se muestra igual (sin foto o sin estrellas).
  */
-export async function getProductImages(productId) {
-  const images = await getJson('images');
-  return images
-    .filter((img) => img.productId === Number(productId))
-    .sort((a, b) => a.imageOrder - b.imageOrder);
-}
-
-/**
- * Productos listos para mostrar en una ProductCard: cada uno trae sus imágenes
- * (ordenadas), su puntaje promedio y la cantidad de reseñas.
- * Es una vista armada en el front a partir de /products, /images y /reviews;
- * `averageRating` es null si el producto todavía no tiene reseñas.
- */
-export async function getProductsWithDetails() {
-  const [products, images, reviews] = await Promise.all([
-    getJson('products'),
-    getJson('images'),
-    getJson('reviews'),
-  ]);
-
-  return products.map((product) => {
-    const productReviews = reviews.filter((r) => r.productId === product.id);
-    const total = productReviews.reduce((sum, r) => sum + r.rating, 0);
+async function withCardDetails(products) {
+  const detailed = await Promise.all(products.map(async (product) => {
+    const [images, reviews] = await Promise.all([
+      getProductImages(product.id).catch(() => []),
+      getReviewsByProduct(product.id).catch(() => []),
+    ]);
     return {
       ...product,
-      images: images
-        .filter((img) => img.productId === product.id)
-        .sort((a, b) => a.imageOrder - b.imageOrder),
-      reviewCount: productReviews.length,
-      averageRating: productReviews.length ? Math.round((total / productReviews.length) * 10) / 10 : null,
+      images,
+      reviewCount: reviews.length,
+      averageRating: averageOf(reviews),
     };
-  });
+  }));
+  return detailed.sort(byName);
 }
 
-/** Productos destacados del Home: los mejor puntuados (y con más reseñas), hasta `limit`. */
-export async function getFeaturedProducts(limit = 8) {
-  const products = await getProductsWithDetails();
-  return products
-    .sort((a, b) => (b.averageRating ?? 0) - (a.averageRating ?? 0) || b.reviewCount - a.reviewCount || a.id - b.id)
-    .slice(0, limit);
+/** Catálogo completo para el Home y la búsqueda, en orden alfabético. */
+export async function getProductsWithDetails() {
+  return withCardDetails(await getProducts());
+}
+
+/** Productos de una categoría listos para las cards, en orden alfabético. */
+export async function getCategoryProductsWithDetails(categoryId) {
+  return withCardDetails(await getProductsByCategory(categoryId));
 }
 
 /**
- * Todo lo que necesita la pantalla de detalle: producto, imágenes, reseñas con autor y vendedor.
- * Lanza ApiError 404 si el producto no existe. Si no se encuentra al vendedor, `seller` es null.
+ * Todo lo que necesita la pantalla de detalle: producto, imágenes, reseñas
+ * con autor y vendedor. Lanza ApiError 404 si el producto no existe.
  */
 export async function getProductDetail(id) {
   const product = await getProductById(id);
-  const [images, reviews, users] = await Promise.all([
-    getProductImages(product.id),
-    getReviewsWithAuthors(product.id),
-    getJson('users').catch(() => []),
+  const [images, reviews] = await Promise.all([
+    getProductImages(product.id).catch(() => []),
+    getReviewsWithAuthors(product.id).catch(() => []),
   ]);
-  const seller = users.find((u) => u.id === product.publisherId) ?? null;
+  // El nombre del vendedor viene en el mismo DTO del producto.
+  const seller = product.publisherFirstName
+    ? { id: product.publisherId, firstName: product.publisherFirstName, lastName: product.publisherLastName ?? '' }
+    : null;
   return { product, images, reviews, seller };
 }

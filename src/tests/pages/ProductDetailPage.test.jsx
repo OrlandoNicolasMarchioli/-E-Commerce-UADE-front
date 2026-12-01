@@ -106,7 +106,7 @@ describe('ProductDetailPage · casos particulares', () => {
     const fetchMock = stubDataFetch();
     const real = fetchMock.getMockImplementation();
     fetchMock.mockImplementation(async (url) =>
-      String(url).endsWith('images.json') ? { ok: true, status: 200, json: async () => [] } : real(url),
+      /\/(images|reviews)$/.test(String(url)) ? { ok: true, status: 200, json: async () => [] } : real(url),
     );
     renderAt('/products/4');
     await loaded(/Mochila/);
@@ -157,16 +157,27 @@ describe('ProductDetailPage · errores', () => {
     await loaded(/Notebook Lenovo/);
   });
 
-  it('sin users.json igual muestra la página, con autor genérico y sin vendedor', async () => {
+  it('si fallan las reseñas o no viene el vendedor, igual muestra el producto', async () => {
     const fetchMock = stubDataFetch();
     const real = fetchMock.getMockImplementation();
-    fetchMock.mockImplementation(async (url) =>
-      String(url).endsWith('users.json') ? { ok: false, status: 404, json: async () => ({}) } : real(url),
-    );
+    fetchMock.mockImplementation(async (url) => {
+      if (String(url).endsWith('/reviews')) return { ok: false, status: 500, json: async () => ({}) };
+      const response = await real(url);
+      if (!/\/products\/1$/.test(String(url))) return response;
+      const product = await response.json();
+      return { ok: true, status: 200, json: async () => ({ ...product, publisherFirstName: null }) };
+    });
     renderAt('/products/1');
     await loaded(/Notebook Lenovo/);
     expect(screen.queryByText(/Publicado por/)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/Usuario/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Este producto todavía no tiene reseñas.')).toBeInTheDocument();
+  });
+
+  it('un id no numérico no llega a consultar al backend', async () => {
+    const fetchMock = stubDataFetch();
+    renderAt('/products/abc');
+    expect(await screen.findByRole('heading', { name: 'Producto no encontrado' })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/products/abc'))).toBe(false);
   });
 
   it('muestra el estado de carga inicial', () => {

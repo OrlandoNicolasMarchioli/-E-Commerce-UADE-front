@@ -30,7 +30,7 @@ beforeEach(() => {
 });
 
 describe('HomePage', () => {
-  it('muestra el estado de carga y después los productos destacados', async () => {
+  it('muestra el estado de carga y después los productos', async () => {
     renderHome();
     expect(screen.getByRole('status')).toHaveTextContent('Cargando productos');
     const cards = await waitForCards();
@@ -38,13 +38,26 @@ describe('HomePage', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('muestra como máximo 8 productos destacados', async () => {
+  it('muestra todos los productos de la API en orden alfabético', async () => {
+    const fetchMock = stubDataFetch();
     renderHome();
     const cards = await waitForCards();
-    expect(cards.length).toBeLessThanOrEqual(8);
+    const names = cards.map((card) => card.getAttribute('aria-label'));
+    const products = await (await fetchMock('http://localhost:8080/api/products')).json();
+    expect(names).toHaveLength(products.length);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' })));
   });
 
-  it('muestra el banner principal y la barra de categorías cargada desde el JSON', async () => {
+  it('pide los productos y las categorías al backend', async () => {
+    const fetchMock = stubDataFetch();
+    renderHome();
+    await waitForCards();
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls).toContain('http://localhost:8080/api/products');
+    expect(urls).toContain('http://localhost:8080/api/category');
+  });
+
+  it('muestra el banner principal y la barra de categorías cargada desde la API', async () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: /Todo lo que necesitás/ })).toBeInTheDocument();
     expect(await screen.findByRole('tab', { name: 'Tecnología' })).toBeInTheDocument();
@@ -68,11 +81,11 @@ describe('HomePage', () => {
     expect(screen.getByTestId('where').textContent).toMatch(/^\/products\/\d+$/);
   });
 
-  it('"Ver todos" navega a /search', async () => {
+  it('"Buscar" navega a /search', async () => {
     const user = userEvent.setup();
     renderHome();
     await waitForCards();
-    await user.click(screen.getByRole('link', { name: /Ver todos/ }));
+    await user.click(screen.getByRole('link', { name: /Buscar/ }));
     expect(screen.getByTestId('where')).toHaveTextContent('/search');
   });
 

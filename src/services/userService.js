@@ -1,15 +1,10 @@
-import { getJson } from './api/mockClient';
-import { ApiError } from './api/client';
+import { http } from './api/client';
+import { USERS } from './api/endpoints';
+
+// Llamadas reales a UserController (/api/users). Requieren JWT.
 
 /** GET /api/users → lista de UserResponseDTO (solo ADMIN en el back). */
-export async function getUsers() {
-  return getJson('users');
-}
+export const getUsers = () => http.get(USERS.BASE);
 
 /** GET /api/users/{id} → UserResponseDTO. Lanza ApiError 404 si no existe. */
-export async function getUserById(id) {
-  const users = await getJson('users');
-  const user = users.find((u) => u.id === Number(id));
-  if (!user) throw new ApiError(404, `Usuario ${id} no encontrado`);
-  return user;
-}
+export const getUserById = (id) => http.get(USERS.BY_ID(id));

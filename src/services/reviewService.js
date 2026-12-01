@@ -1,34 +1,27 @@
-import { getJson } from './api/mockClient';
+import { http } from './api/client';
+import { REVIEWS } from './api/endpoints';
 
-/**
- * GET /api/products/{productId}/reviews → reseñas del producto, de la más reciente a la más antigua.
- * El JSON trae todas las reseñas juntas, por eso se filtra por productId.
- */
+// Llamadas reales a ReviewController (/api/products/{productId}/reviews).
+
+const newestFirst = (a, b) => new Date(b.date) - new Date(a.date);
+
+/** GET /api/products/{productId}/reviews → reseñas, de la más reciente a la más antigua. */
 export async function getReviewsByProduct(productId) {
-  const reviews = await getJson('reviews');
-  return reviews
-    .filter((r) => r.productId === Number(productId))
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const reviews = await http.get(REVIEWS.FOR_PRODUCT(productId), { auth: false });
+  return [...reviews].sort(newestFirst);
 }
 
 /**
- * Reseñas del producto listas para mostrar en un ReviewCard.
- * ReviewResponseDTO solo trae userId, así que se agrega el nombre del autor (de /users)
- * y se expone la fecha como `reviewDate`, que es lo que espera el componente.
- * Si no se puede resolver el autor, queda "Usuario".
+ * Reseñas listas para un ReviewCard. ReviewResponseDTO ya trae el nombre del
+ * autor (userFirstName / userLastName); acá solo se adapta a los nombres que
+ * espera el componente. Si falta el nombre, queda "Usuario".
  */
 export async function getReviewsWithAuthors(productId) {
-  const [reviews, users] = await Promise.all([
-    getReviewsByProduct(productId),
-    getJson('users').catch(() => []),
-  ]);
-  return reviews.map((review) => {
-    const author = users.find((u) => u.id === review.userId);
-    return {
-      ...review,
-      reviewDate: review.date,
-      firstName: author?.firstName ?? 'Usuario',
-      lastName: author?.lastName ?? '',
-    };
-  });
+  const reviews = await getReviewsByProduct(productId);
+  return reviews.map((review) => ({
+    ...review,
+    reviewDate: review.date,
+    firstName: review.userFirstName ?? 'Usuario',
+    lastName: review.userLastName ?? '',
+  }));
 }

@@ -68,9 +68,16 @@ describe('App · rutas', () => {
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });
 
-  it('pasa los parámetros de la URL a la página', () => {
-    renderAt('/category/3');
-    expect(screen.getByText('id=3')).toBeInTheDocument();
+  it('/category/:id muestra la categoría y sus productos desde la API', async () => {
+    renderAt('/category/1');
+    expect(await screen.findByText(/Notebook Lenovo/)).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Tecnología' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('/search y /category esperan a que cargue el catálogo', async () => {
+    renderAt('/search');
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando productos');
+    await waitFor(() => expect(document.querySelectorAll('.ui-product-card').length).toBeGreaterThan(0));
   });
 
   it('/products/:id muestra el detalle del producto dentro del layout público', async () => {
@@ -86,7 +93,8 @@ describe('App · navegación desde el layout', () => {
     renderAt('/');
     await user.type(screen.getByPlaceholderText('Search products...'), 'notebook{Enter}');
     expect(screen.getByRole('heading', { level: 1, name: 'Búsqueda de productos' })).toBeInTheDocument();
-    expect(screen.getByText('/search?q=notebook')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Search field' })).toHaveValue('notebook');
+    expect(await screen.findByText(/para “notebook”/)).toBeInTheDocument();
   });
   
 it('el carrito sin sesión redirige a login', async () => {

@@ -14,6 +14,11 @@ export const fetchCartRequest = (userId) =>
 export const addCartItemRequest = (userId, productId, quantity) =>
   http.post(CART.ITEMS, { productId, quantity }, { params: { userId } });
 
+// PUT /api/cart/items/{productId}?userId=1  body { quantity } → CartResponseDTO
+// Reemplaza la cantidad (no la suma): es lo que usan los botones +/- del carrito.
+export const updateCartItemRequest = (userId, productId, quantity) =>
+  http.put(CART.ITEM(productId), { quantity }, { params: { userId } });
+
 // DELETE /api/cart/items/{productId}?userId=1 → 204 sin cuerpo
 export const removeCartItemRequest = (userId, productId) =>
   http.delete(CART.ITEM(productId), { params: { userId } });

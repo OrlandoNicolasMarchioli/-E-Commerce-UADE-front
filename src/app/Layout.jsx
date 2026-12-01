@@ -1,10 +1,10 @@
+import { useEffect } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Navbar from '../components/navigation/Navbar/Navbar';
 import Footer from '../components/layout/Footer/Footer';
 import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
-import { resetCart } from '../features/cart/cartSlice';
+import { fetchCart, resetCart, selectCartCount } from '../features/cart/cartSlice';
 
 const FOOTER_COLUMNS = [
   { heading: 'Shop', links: [
@@ -21,8 +21,16 @@ const FOOTER_COLUMNS = [
 const Layout = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { count } = useCart();
   const dispatch = useDispatch();
+  const count = useSelector(selectCartCount);
+  const userId = user?.id;
+
+  // Al iniciar sesión (o recargar la página con sesión abierta) traemos el
+  // carrito de la base para que el contador de la navbar arranque bien.
+  useEffect(() => {
+    if (userId) dispatch(fetchCart(userId));
+    else dispatch(resetCart());
+  }, [dispatch, userId]);
 
   const signOut = () => {
     logout();

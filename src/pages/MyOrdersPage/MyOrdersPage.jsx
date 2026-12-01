@@ -15,7 +15,6 @@ const MyOrdersPage = () => {
   return (
     <div className="p2-wrap">
       <h1>Mis compras</h1>
-      <p className="p2-demo-note">Pedidos de demostración leídos inicialmente de /public/data/orders.json.</p>
       {loading && <p role="status">Cargando pedidos…</p>}
       {error && <p role="alert">{error.message} <button onClick={reload}>Reintentar</button></p>}
       {!loading && !error && !data?.length && (

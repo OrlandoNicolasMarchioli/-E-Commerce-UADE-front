@@ -5,6 +5,8 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import ProductDetailPage from '../../pages/ProductDetailPage/ProductDetailPage';
 import { AuthProvider } from '../../context/AuthContext';
 import { CartProvider } from '../../context/CartContext';
+import { Provider } from 'react-redux';
+import { createAppStore } from '../../app/store';
 import { stubDataFetch } from '../../test/mockDataFetch';
 
 // Nombres tomados de los JSON reales, así los tests no dependen de qué usuarios haya cargados.
@@ -19,12 +21,12 @@ const Where = () => <div data-testid="where">{useLocation().pathname}</div>;
 const renderAt = (path) =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <AuthProvider><CartProvider>
+      <Provider store={createAppStore()}><AuthProvider><CartProvider>
         <Routes>
           <Route path="/products/:id" element={<ProductDetailPage />} />
           <Route path="*" element={<Where />} />
         </Routes>
-      </CartProvider></AuthProvider>
+      </CartProvider></AuthProvider></Provider>
     </MemoryRouter>,
   );
 

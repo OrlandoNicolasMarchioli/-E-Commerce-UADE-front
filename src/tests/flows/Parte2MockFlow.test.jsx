@@ -31,11 +31,11 @@ it('la ruta /cart sin sesión demostrativa redirige al login', () => {
 
 it('usuario agrega al carrito: el detalle llama a POST /api/cart/items', async () => {
   const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('uade_mock_session', JSON.stringify(users[0]));
+  localStorage.setItem('auth_user', JSON.stringify(users[0]));
   // Los JSON siguen saliendo de /public/data; el carrito va al backend (simulado acá).
   const fetchMock = stubDataFetch();
   const serveData = fetchMock.getMockImplementation();
-  fetchMock.mockImplementation(async (url, init) => {
+  fetchMock.mockImplementation(async (url) => {
     if (!String(url).startsWith('http://localhost:8080/api/cart')) return serveData(url);
     return { ok: true, status: 201, json: async () => ({
       id: 1, userId: users[0].id, total: 950000,
@@ -56,7 +56,7 @@ it('usuario agrega al carrito: el detalle llama a POST /api/cart/items', async (
 
 it('si el backend rechaza el agregado, muestra el error y no confirma', async () => {
   const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('uade_mock_session', JSON.stringify(users[0]));
+  localStorage.setItem('auth_user', JSON.stringify(users[0]));
   const fetchMock = stubDataFetch();
   const serveData = fetchMock.getMockImplementation();
   fetchMock.mockImplementation(async (url) => String(url).includes('/api/cart')
@@ -72,7 +72,7 @@ it('si el backend rechaza el agregado, muestra el error y no confirma', async ()
 
 it('usuario mock confirma una compra simulada desde el carrito', async () => {
   const users = await (await fetch('/data/users.json')).json();
-  localStorage.setItem('uade_mock_session', JSON.stringify(users[0]));
+  localStorage.setItem('auth_user', JSON.stringify(users[0]));
   // La página del carrito y el checkout todavía usan el carrito simulado (CartContext).
   localStorage.setItem(`uade_mock_cart_${users[0].id}`, JSON.stringify({
     id: users[0].id, userId: users[0].id, total: 950000,

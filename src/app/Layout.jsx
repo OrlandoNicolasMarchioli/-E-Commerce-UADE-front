@@ -1,8 +1,10 @@
 import { Outlet, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import Navbar from '../components/navigation/Navbar/Navbar';
 import Footer from '../components/layout/Footer/Footer';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { resetCart } from '../features/cart/cartSlice';
 
 const FOOTER_COLUMNS = [
   { heading: 'Shop', links: [
@@ -20,9 +22,11 @@ const Layout = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { count } = useCart();
+  const dispatch = useDispatch();
 
   const signOut = () => {
     logout();
+    dispatch(resetCart()); // El próximo usuario no tiene que ver este carrito.
     navigate('/', { replace: true });
   };
   return (

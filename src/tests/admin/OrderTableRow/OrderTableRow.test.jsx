@@ -19,13 +19,13 @@ describe('OrderTableRow', () => {
 
   it('renders status badge', () => {
     renderRow();
-    expect(screen.getByText('PAID')).toBeInTheDocument();
+    expect(screen.getByText('PAGADO')).toBeInTheDocument();
   });
 
   it('calls onView when view button is clicked', () => {
     const onView = vi.fn();
     renderRow({ onView });
-    fireEvent.click(screen.getByText('View'));
+    fireEvent.click(screen.getByText('Ver'));
     expect(onView).toHaveBeenCalledWith(order);
   });
 });

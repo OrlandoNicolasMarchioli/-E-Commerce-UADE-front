@@ -17,14 +17,14 @@ describe('CartItem', () => {
   it('calls onRemove when remove button clicked', () => {
     const onRemove = vi.fn();
     render(<CartItem item={item} onRemove={onRemove} />);
-    fireEvent.click(screen.getByText(/Remove/));
+    fireEvent.click(screen.getByText(/Quitar/));
     expect(onRemove).toHaveBeenCalledWith(item.productId);
   });
 
   it('calls onQtyChange when quantity changes', () => {
     const onQtyChange = vi.fn();
     render(<CartItem item={item} onQtyChange={onQtyChange} />);
-    fireEvent.click(screen.getByLabelText('Increase'));
+    fireEvent.click(screen.getByLabelText('Sumar'));
     expect(onQtyChange).toHaveBeenCalledWith(item.productId, 3);
   });
 });

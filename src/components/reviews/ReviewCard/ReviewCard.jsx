@@ -2,7 +2,7 @@ import '../../ui.css';
 
 // Formats a date string to a human-readable medium date (e.g. "15 Oct 2024")
 const formatDate = (d) =>
-  new Date(d).toLocaleDateString('en-GB', { dateStyle: 'medium' });
+  new Date(d).toLocaleDateString('es-AR', { dateStyle: 'medium' });
 
 /** Displays a single review with avatar initials, star rating, comment, and owner-only edit/delete controls. */
 const ReviewCard = ({ review, isOwner = false, onEdit, onDelete }) => {
@@ -22,7 +22,7 @@ const ReviewCard = ({ review, isOwner = false, onEdit, onDelete }) => {
                 className="ui-badge ui-badge--mine"
                 style={{ fontSize: '.6rem', padding: '1px 6px', marginLeft: 6 }}
               >
-                My review
+                Mi reseña
               </span>
             )}
           </div>
@@ -34,10 +34,10 @@ const ReviewCard = ({ review, isOwner = false, onEdit, onDelete }) => {
       {isOwner && (
         <div className="ui-rc-actions">
           <button className="ui-rc-action ui-rc-action--edit" onClick={() => onEdit?.(review)}>
-            ✏️ Edit
+            ✏️ Editar
           </button>
           <button className="ui-rc-action ui-rc-action--del" onClick={() => onDelete?.(id)}>
-            🗑️ Delete
+            🗑️ Eliminar
           </button>
         </div>
       )}

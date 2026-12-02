@@ -15,12 +15,12 @@ const CheckoutModal = ({ items = [], onConfirm, onCancel }) => {
 
   return (
     <Modal
-      title="Confirm purchase"
-      confirmLabel="Confirm"
+      title="Confirmar compra"
+      confirmLabel="Confirmar"
       onConfirm={onConfirm}
       onCancel={onCancel}
     >
-      <p>Confirming will create your order and reduce the available stock.</p>
+      <p>Al confirmar se crea tu pedido y se descuenta el stock disponible.</p>
       <div className="ui-modal-preview">
         {items.map((item, i) => (
           <div key={i} className="ui-mp-row">

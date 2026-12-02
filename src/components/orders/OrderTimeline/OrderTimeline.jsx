@@ -2,10 +2,10 @@ import '../../ui.css';
 
 // Ordered list of non-cancelled statuses; index drives the progress bar width
 const STEPS = [
-  { key: 'PENDING',   label: 'Ordered',   icon: '📋' },
-  { key: 'PAID',      label: 'Paid',      icon: '💳' },
-  { key: 'SHIPPED',   label: 'Shipped',   icon: '📦' },
-  { key: 'DELIVERED', label: 'Delivered', icon: '🏠' },
+  { key: 'PENDING',   label: 'Pedido',    icon: '📋' },
+  { key: 'PAID',      label: 'Pagado',    icon: '💳' },
+  { key: 'SHIPPED',   label: 'Enviado',   icon: '📦' },
+  { key: 'DELIVERED', label: 'Entregado', icon: '🏠' },
 ];
 
 const STATUS_INDEX = { PENDING: 0, PAID: 1, SHIPPED: 2, DELIVERED: 3 };
@@ -16,7 +16,7 @@ const OrderTimeline = ({ status }) => {
   if (status === 'CANCELLED') {
     return (
       <div className="ui-timeline">
-        <span style={{ color: 'var(--color-error)', fontWeight: 700 }}>❌ Order cancelled</span>
+        <span style={{ color: 'var(--color-error)', fontWeight: 700 }}>❌ Pedido cancelado</span>
       </div>
     );
   }

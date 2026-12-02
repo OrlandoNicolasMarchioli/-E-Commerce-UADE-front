@@ -9,7 +9,7 @@ const ProductPreviewCard = ({ name, category, price, stock, description, imageUr
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-neutral-500)', marginBottom: 4 }}>{category}</div>
-        <div style={{ fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-neutral-900)', marginBottom: 6 }}>{name || 'Product name'}</div>
+        <div style={{ fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-neutral-900)', marginBottom: 6 }}>{name || 'Nombre del producto'}</div>
         <div style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-brand-primary)' }}>
           ${price ? Number(price).toFixed(2) : '0.00'}
         </div>
@@ -20,7 +20,7 @@ const ProductPreviewCard = ({ name, category, price, stock, description, imageUr
     )}
     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--font-size-xs)', color: 'var(--color-neutral-500)' }}>
       <span>Stock: {stock ?? '—'}</span>
-      <span className={`ui-badge ui-badge--${stock > 0 ? 'in-stock' : 'out-of-stock'}`}>{stock > 0 ? 'In Stock' : 'Out of Stock'}</span>
+      <span className={`ui-badge ui-badge--${stock > 0 ? 'in-stock' : 'out-of-stock'}`}>{stock > 0 ? 'En stock' : 'Sin stock'}</span>
     </div>
   </div>
 );

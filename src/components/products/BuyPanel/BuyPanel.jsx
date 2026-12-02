@@ -15,12 +15,12 @@ const BuyPanel = ({ product, onBuy, onAddToCart }) => {
       <div className="ui-bp-price">{formatPrice(price)}</div>
 
       <div className={`ui-bp-stock${outOfStock ? ' ui-bp-stock--out' : ''}`}>
-        {outOfStock ? '✗ Out of stock' : type === 'SERVICE' ? '✓ Available' : `✓ Available (${stock} u.)`}
+        {outOfStock ? '✗ Sin stock' : type === 'SERVICE' ? '✓ Disponible' : `✓ Disponible (${stock} u.)`}
       </div>
 
       {!outOfStock && type === 'PHYSICAL' && (
         <div className="ui-bp-qty-row">
-          <span className="ui-bp-qty-label">Quantity:</span>
+          <span className="ui-bp-qty-label">Cantidad:</span>
           <QuantityStepper value={qty} onChange={setQty} min={1} max={stock} />
         </div>
       )}
@@ -31,20 +31,20 @@ const BuyPanel = ({ product, onBuy, onAddToCart }) => {
           disabled={outOfStock}
           onClick={() => onBuy?.(qty)}
         >
-          Buy now
+          Comprar ahora
         </button>
         <button
           className="ui-btn ui-btn--outline ui-btn--md ui-btn--full"
           disabled={outOfStock}
           onClick={() => onAddToCart?.(qty)}
         >
-          Add to cart
+          Agregar al carrito
         </button>
       </div>
 
       {seller && (
         <div className="ui-bp-seller">
-          <div className="ui-bp-seller-label">Sold by</div>
+          <div className="ui-bp-seller-label">Vendido por</div>
           <div className="ui-bp-seller-name">{seller.firstName} {seller.lastName}</div>
         </div>
       )}

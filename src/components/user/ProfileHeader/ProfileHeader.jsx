@@ -9,10 +9,10 @@ const ProfileHeader = ({ user }) => {
       <div>
         <div className="ui-ph-name">{firstName} {lastName}</div>
         <div className="ui-ph-meta">
-          {email}{regNumber ? ` · ID: ${regNumber}` : ''}
+          {email}{regNumber ? ` · Legajo: ${regNumber}` : ''}
         </div>
         <span className="ui-ph-badge">
-          {isEnabled ? 'Active user' : 'Inactive account'}
+          {isEnabled ? 'Usuario activo' : 'Cuenta inactiva'}
         </span>
       </div>
     </div>

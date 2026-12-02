@@ -23,7 +23,7 @@ const StarSelector = ({
   };
 
   return (
-    <div className="ui-star-selector" role="radiogroup" aria-label="Rating">
+    <div className="ui-star-selector" role="radiogroup" aria-label="Puntaje">
       {[1, 2, 3, 4, 5].map((star) => (
         <span
           key={star}
@@ -33,7 +33,7 @@ const StarSelector = ({
           onMouseLeave={() => !readOnly && setHovered(0)}
           role={readOnly ? undefined : 'radio'}
           aria-checked={star === rating}
-          aria-label={`${star} star${star !== 1 ? 's' : ''}`}
+          aria-label={`${star} estrella${star !== 1 ? 's' : ''}`}
           style={{ cursor: readOnly ? 'default' : 'pointer' }}
         >
           ★

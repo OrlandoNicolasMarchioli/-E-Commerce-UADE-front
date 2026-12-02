@@ -6,7 +6,7 @@ const formatPrice = (p) =>
   p.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
 
 const formatDate = (d) =>
-  new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+  new Date(d).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' });
 
 /** Summary card for an order showing its ID, date, status badge, item thumbnails (up to 5), and total. */
 const OrderCard = ({ order, onClick }) => {
@@ -16,7 +16,7 @@ const OrderCard = ({ order, onClick }) => {
     <article className="ui-order-card">
       <div className="ui-oc-head">
         <div>
-          <div className="ui-oc-id">Order #{id}</div>
+          <div className="ui-oc-id">Pedido #{id}</div>
           <div className="ui-oc-date">{formatDate(orderDate)}</div>
         </div>
         <OrderStatusBadge status={status} />
@@ -32,7 +32,7 @@ const OrderCard = ({ order, onClick }) => {
       <div className="ui-oc-foot">
         <div className="ui-oc-total">{formatPrice(total)}</div>
         <button className="ui-btn ui-btn--outline ui-btn--sm" onClick={() => onClick?.(id)}>
-          View details →
+          Ver detalle →
         </button>
       </div>
     </article>

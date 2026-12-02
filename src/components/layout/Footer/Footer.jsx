@@ -1,6 +1,6 @@
 import '../../ui.css';
 
-const Footer = ({ columns = [], copyright = '© 2024 E-Commerce. All rights reserved.', onNavigate }) => (
+const Footer = ({ columns = [], copyright = '© 2026 E-Commerce. Todos los derechos reservados.', onNavigate }) => (
   <>
     <footer className="ui-footer">
       {columns.map((col, i) => (

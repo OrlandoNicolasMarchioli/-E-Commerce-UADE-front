@@ -15,7 +15,7 @@ describe('Navbar', () => {
 
   it('renders guest sign in button when no user', () => {
     render(<Navbar />);
-    expect(screen.getByText('Sign in')).toBeInTheDocument();
+    expect(screen.getByText('Iniciar sesión')).toBeInTheDocument();
   });
 
   it('renders ADMIN badge when isAdmin is true', () => {
@@ -30,12 +30,12 @@ describe('Navbar · onNavigate', () => {
     expect(screen.getByText('UADE').closest('a')).toHaveAttribute('href', '#');
   });
 
-  it('con onNavigate el logo y "My orders" avisan la ruta destino', async () => {
+  it('con onNavigate el logo y "Mis compras" avisan la ruta destino', async () => {
     const onNavigate = vi.fn();
     const user = userEvent.setup();
     render(<Navbar user={{ firstName: 'Alice' }} onNavigate={onNavigate} />);
     await user.click(screen.getByText('UADE'));
-    await user.click(screen.getByText('My orders'));
+    await user.click(screen.getByText('Mis compras'));
     expect(onNavigate).toHaveBeenNthCalledWith(1, '/');
     expect(onNavigate).toHaveBeenNthCalledWith(2, '/my-orders');
   });

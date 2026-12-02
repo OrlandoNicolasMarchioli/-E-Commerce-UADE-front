@@ -1,8 +1,8 @@
 import '../../ui.css';
 
-/** Horizontal scrollable tab strip for selecting a category; null activeId means "All". */
+/** Horizontal scrollable tab strip for selecting a category; null activeId means "Todas". */
 const CategoryStrip = ({ categories = [], activeId = null, onSelect }) => (
-  <div className="ui-cat-strip" role="tablist" aria-label="Categories">
+  <div className="ui-cat-strip" role="tablist" aria-label="Categorías">
     <div
       className={`ui-cat-chip${activeId === null ? ' ui-cat-chip--active' : ''}`}
       onClick={() => onSelect(null)}
@@ -10,7 +10,7 @@ const CategoryStrip = ({ categories = [], activeId = null, onSelect }) => (
       aria-selected={activeId === null}
       tabIndex={0}
     >
-      All
+      Todas
     </div>
     {categories.map((cat) => (
       <div

@@ -26,10 +26,10 @@ const ImageUploadArea = ({ images = [], onAdd, onRemove }) => {
         onDragOver={onDragOver}
         role="button"
         tabIndex={0}
-        aria-label="Upload images"
+        aria-label="Subir fotos"
       >
         <div className="ui-image-upload-icon">📷</div>
-        <div className="ui-image-upload-text">Click or drag to upload images</div>
+        <div className="ui-image-upload-text">Hacé clic o arrastrá las fotos acá</div>
       </div>
       <input
         ref={inputRef}
@@ -43,8 +43,8 @@ const ImageUploadArea = ({ images = [], onAdd, onRemove }) => {
         <div className="ui-image-list">
           {images.map((img, i) => (
             <div key={i} className="ui-image-item">
-              <img src={img.url} alt={`upload-${i}`} />
-              <button className="ui-image-item-remove" onClick={() => onRemove?.(i)} aria-label="Remove image">×</button>
+              <img src={img.url} alt={`Foto nueva ${i + 1}`} />
+              <button className="ui-image-item-remove" onClick={() => onRemove?.(i)} aria-label="Quitar foto">×</button>
             </div>
           ))}
         </div>

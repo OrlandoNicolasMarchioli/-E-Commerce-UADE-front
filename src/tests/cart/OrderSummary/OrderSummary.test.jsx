@@ -15,13 +15,13 @@ describe('OrderSummary', () => {
 
   it('renders confirm purchase button', () => {
     render(<OrderSummary items={items} />);
-    expect(screen.getByText('Confirm purchase')).toBeInTheDocument();
+    expect(screen.getByText('Confirmar compra')).toBeInTheDocument();
   });
 
   it('calls onCheckout when confirm button is clicked', () => {
     const onCheckout = vi.fn();
     render(<OrderSummary items={items} onCheckout={onCheckout} />);
-    fireEvent.click(screen.getByText('Confirm purchase'));
+    fireEvent.click(screen.getByText('Confirmar compra'));
     expect(onCheckout).toHaveBeenCalled();
   });
 });

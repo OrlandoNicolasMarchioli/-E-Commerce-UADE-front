@@ -9,10 +9,10 @@ import { AUTH } from './api/endpoints';
 export const loginRequest = (email, password) =>
   http.post(AUTH.LOGIN, { email, password }, { auth: false });
 
-// POST /api/auth/register  body { firstName, lastName, email, password, regNumber }
-export const registerRequest = ({ firstName, lastName, email, password, regNumber }) =>
+// POST /api/auth/register  body { username, firstName, lastName, email, password, regNumber }
+export const registerRequest = ({ username, firstName, lastName, email, password, regNumber }) =>
   http.post(
     AUTH.REGISTER,
-    { firstName, lastName, email, password, regNumber },
+    { username, firstName, lastName, email, password, regNumber },
     { auth: false },
   );

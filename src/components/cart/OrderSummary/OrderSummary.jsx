@@ -14,7 +14,7 @@ const OrderSummary = ({ items = [], onCheckout, onContinue }) => {
 
   return (
     <div className="ui-order-summary">
-      <div className="ui-os-title">Order summary</div>
+      <div className="ui-os-title">Resumen de compra</div>
       {items.map((item, i) => (
         <div key={i} className="ui-os-row">
           <span>{item.productName} (×{item.quantity})</span>
@@ -26,12 +26,12 @@ const OrderSummary = ({ items = [], onCheckout, onContinue }) => {
         <span>{formatPrice(total)}</span>
       </div>
       <button className="ui-btn ui-btn--primary ui-btn--lg ui-btn--full" onClick={onCheckout}>
-        Confirm purchase
+        Confirmar compra
       </button>
       <button className="ui-btn ui-btn--outline ui-btn--md ui-btn--full ui-mt-2" onClick={onContinue}>
-        Continue shopping
+        Seguir comprando
       </button>
-      <div className="ui-os-secure">🔒 Secure payment</div>
+      <div className="ui-os-secure">🔒 Compra protegida</div>
     </div>
   );
 };

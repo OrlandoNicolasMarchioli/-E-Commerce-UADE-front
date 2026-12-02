@@ -15,7 +15,7 @@ describe('ReviewSummary', () => {
 
   it('renders total reviews count', () => {
     render(<ReviewSummary reviews={reviews} />);
-    expect(screen.getByText(`${reviews.length} reviews`)).toBeInTheDocument();
+    expect(screen.getByText(`${reviews.length} reseñas`)).toBeInTheDocument();
   });
 
   it('renders star breakdown labels', () => {

@@ -8,11 +8,11 @@ const CategoryListItem = ({ category, onEdit, onDelete }) => (
     </div>
     <div style={{ flex: 1 }}>
       <div style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-neutral-900)' }}>{category.name}</div>
-      <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-neutral-500)' }}>{category.productCount} products</div>
+      <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-neutral-500)' }}>{category.productCount} productos</div>
     </div>
     <div className="ui-tr-actions">
-      <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onEdit?.(category)}>Edit</button>
-      <button className="ui-btn ui-btn--danger ui-btn--sm" onClick={() => onDelete?.(category)}>Delete</button>
+      <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onEdit?.(category)}>Editar</button>
+      <button className="ui-btn ui-btn--danger ui-btn--sm" onClick={() => onDelete?.(category)}>Eliminar</button>
     </div>
   </div>
 );

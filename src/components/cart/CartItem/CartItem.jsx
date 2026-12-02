@@ -17,7 +17,7 @@ const CartItem = ({ item, onQtyChange, onRemove }) => {
       <div>
         <div className="ui-ci-cat">{productCategory}</div>
         <div className="ui-ci-name">{productName}</div>
-        <div className="ui-ci-unit">{formatPrice(unitPrice)} each</div>
+        <div className="ui-ci-unit">{formatPrice(unitPrice)} c/u</div>
       </div>
       <div className="ui-ci-controls">
         <QuantityStepper
@@ -26,7 +26,7 @@ const CartItem = ({ item, onQtyChange, onRemove }) => {
           min={1}
         />
         <div className="ui-ci-subtotal">{formatPrice(subtotal ?? unitPrice * quantity)}</div>
-        <button className="ui-ci-remove" onClick={() => onRemove?.(productId)}>🗑️ Remove</button>
+        <button className="ui-ci-remove" onClick={() => onRemove?.(productId)}>🗑️ Quitar</button>
       </div>
     </div>
   );

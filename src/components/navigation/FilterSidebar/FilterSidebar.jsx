@@ -30,14 +30,14 @@ const FilterSidebar = ({ filters: externalFilters, onChange }) => {
 
   return (
     <aside className="ui-filter-sidebar">
-      <div className="ui-fs-title">Filters</div>
+      <div className="ui-fs-title">Filtros</div>
 
       <div className="ui-fs-section">
-        <div className="ui-fs-label">Type</div>
+        <div className="ui-fs-label">Tipo</div>
         <div className="ui-check-group">
           {[
-            { value: 'PHYSICAL', label: 'Physical' },
-            { value: 'SERVICE',  label: 'Service'  },
+            { value: 'PHYSICAL', label: 'Físico' },
+            { value: 'SERVICE',  label: 'Servicio' },
           ].map(({ value, label }) => (
             <label key={value} className="ui-check-item">
               <input
@@ -55,8 +55,8 @@ const FilterSidebar = ({ filters: externalFilters, onChange }) => {
         <div className="ui-fs-label">Stock</div>
         <div className="ui-check-group">
           {[
-            { value: 'all',     label: 'All' },
-            { value: 'inStock', label: 'In stock' },
+            { value: 'all',     label: 'Todos' },
+            { value: 'inStock', label: 'Con stock' },
           ].map((opt) => (
             <label key={opt.value} className="ui-check-item">
               <input
@@ -72,22 +72,22 @@ const FilterSidebar = ({ filters: externalFilters, onChange }) => {
       </div>
 
       <div className="ui-fs-section">
-        <div className="ui-fs-label">Price</div>
+        <div className="ui-fs-label">Precio</div>
         <div className="ui-fs-price">
           <input
             type="number"
-            placeholder="Min"
+            placeholder="Mín"
             value={filters.priceMin}
             onChange={(e) => update({ priceMin: e.target.value })}
           />
           <input
             type="number"
-            placeholder="Max"
+            placeholder="Máx"
             value={filters.priceMax}
             onChange={(e) => update({ priceMax: e.target.value })}
           />
         </div>
-        <button className="ui-fs-apply" onClick={() => onChange?.(filters)}>Apply</button>
+        <button className="ui-fs-apply" onClick={() => onChange?.(filters)}>Aplicar</button>
       </div>
     </aside>
   );

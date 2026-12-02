@@ -8,11 +8,11 @@ const ActiveFilterTags = ({ filters = [], onRemove, onClearAll }) => {
       {filters.map((f) => (
         <span key={f.id} className="ui-filter-tag">
           <span>{f.label}</span>
-          <button className="ui-filter-tag-remove" onClick={() => onRemove?.(f.id)} aria-label={`Remove ${f.label}`}>×</button>
+          <button className="ui-filter-tag-remove" onClick={() => onRemove?.(f.id)} aria-label={`Quitar ${f.label}`}>×</button>
         </span>
       ))}
       {onClearAll && (
-        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={onClearAll}>Clear all</button>
+        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={onClearAll}>Limpiar todo</button>
       )}
     </div>
   );

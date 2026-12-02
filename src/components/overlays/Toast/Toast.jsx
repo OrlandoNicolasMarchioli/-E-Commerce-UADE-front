@@ -35,7 +35,7 @@ const Toast = ({
           </div>
         )}
       </div>
-      <button className="ui-toast-close" onClick={() => onDismiss?.(id)} aria-label="Dismiss">✕</button>
+      <button className="ui-toast-close" onClick={() => onDismiss?.(id)} aria-label="Cerrar">✕</button>
     </div>
   );
 };

@@ -17,7 +17,7 @@ const ReviewSummary = ({ reviews = [] }) => {
       <div>
         <div className="ui-rs-big">{avg}</div>
         <div className="ui-rs-stars">{'★'.repeat(Math.round(avg))}</div>
-        <div className="ui-rs-count">{reviews.length} reviews</div>
+        <div className="ui-rs-count">{reviews.length} reseñas</div>
       </div>
       <div className="ui-rs-bars">
         {dist.map(({ star, count }) => (

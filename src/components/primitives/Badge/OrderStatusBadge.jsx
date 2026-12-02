@@ -3,11 +3,11 @@ import '../../ui.css';
 // Maps each order status string to its display variant and label.
 // Falls back to a generic badge with the raw status string for unknown values.
 const STATUS_MAP = {
-  PENDING:   { variant: 'pending',   label: 'PENDING' },
-  PAID:      { variant: 'paid',      label: 'PAID' },
-  SHIPPED:   { variant: 'shipped',   label: 'SHIPPED' },
-  DELIVERED: { variant: 'delivered', label: 'DELIVERED' },
-  CANCELLED: { variant: 'cancelled', label: 'CANCELLED' },
+  PENDING:   { variant: 'pending',   label: 'PENDIENTE' },
+  PAID:      { variant: 'paid',      label: 'PAGADO' },
+  SHIPPED:   { variant: 'shipped',   label: 'ENVIADO' },
+  DELIVERED: { variant: 'delivered', label: 'ENTREGADO' },
+  CANCELLED: { variant: 'cancelled', label: 'CANCELADO' },
 };
 
 /** Displays the current order status as a colored badge. */

@@ -6,24 +6,24 @@ const product = { id: 1, price: 99.99, stock: 5, type: 'PHYSICAL' };
 describe('BuyPanel', () => {
   it('renders add to cart button', () => {
     render(<BuyPanel product={product} />);
-    expect(screen.getByText('Add to cart')).toBeInTheDocument();
+    expect(screen.getByText('Agregar al carrito')).toBeInTheDocument();
   });
 
   it('renders buy now button', () => {
     render(<BuyPanel product={product} />);
-    expect(screen.getByText('Buy now')).toBeInTheDocument();
+    expect(screen.getByText('Comprar ahora')).toBeInTheDocument();
   });
 
   it('calls onAddToCart when button clicked', () => {
     const onAddToCart = vi.fn();
     render(<BuyPanel product={product} onAddToCart={onAddToCart} />);
-    fireEvent.click(screen.getByText('Add to cart'));
+    fireEvent.click(screen.getByText('Agregar al carrito'));
     expect(onAddToCart).toHaveBeenCalledWith(1);
   });
 
   it('shows out of stock text when stock is 0', () => {
     render(<BuyPanel product={{ ...product, stock: 0 }} />);
-    expect(screen.getByText(/Out of stock/)).toBeInTheDocument();
+    expect(screen.getByText(/Sin stock/)).toBeInTheDocument();
   });
 
   it('disables buttons when out of stock', () => {
@@ -34,7 +34,7 @@ describe('BuyPanel', () => {
 
   it('un servicio no muestra cantidad de stock', () => {
     render(<BuyPanel product={{ id: 2, price: 100, stock: null, type: 'SERVICE' }} />);
-    expect(screen.getByText('✓ Available')).toBeInTheDocument();
+    expect(screen.getByText('✓ Disponible')).toBeInTheDocument();
     expect(screen.queryByText(/null/)).not.toBeInTheDocument();
   });
 });

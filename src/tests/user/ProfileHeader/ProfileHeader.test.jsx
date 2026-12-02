@@ -17,11 +17,11 @@ describe('ProfileHeader', () => {
 
   it('shows Active user badge when enabled', () => {
     render(<ProfileHeader user={user} />);
-    expect(screen.getByText('Active user')).toBeInTheDocument();
+    expect(screen.getByText('Usuario activo')).toBeInTheDocument();
   });
 
   it('shows Inactive account badge when disabled', () => {
     render(<ProfileHeader user={{ ...user, isEnabled: false }} />);
-    expect(screen.getByText('Inactive account')).toBeInTheDocument();
+    expect(screen.getByText('Cuenta inactiva')).toBeInTheDocument();
   });
 });

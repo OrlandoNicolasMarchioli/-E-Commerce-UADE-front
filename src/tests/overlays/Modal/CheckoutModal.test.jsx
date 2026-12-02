@@ -8,7 +8,7 @@ const items = [
 describe('CheckoutModal', () => {
   it('renders confirmation title', () => {
     render(<CheckoutModal items={items} />);
-    expect(screen.getByText('Confirm purchase')).toBeInTheDocument();
+    expect(screen.getByText('Confirmar compra')).toBeInTheDocument();
   });
 
   it('renders item name', () => {
@@ -19,14 +19,14 @@ describe('CheckoutModal', () => {
   it('calls onConfirm when Confirm button is clicked', () => {
     const onConfirm = vi.fn();
     render(<CheckoutModal items={items} onConfirm={onConfirm} />);
-    fireEvent.click(screen.getByText('Confirm'));
+    fireEvent.click(screen.getByText('Confirmar'));
     expect(onConfirm).toHaveBeenCalled();
   });
 
   it('calls onCancel when Cancel button is clicked', () => {
     const onCancel = vi.fn();
     render(<CheckoutModal items={items} onCancel={onCancel} />);
-    fireEvent.click(screen.getByText('Cancel'));
+    fireEvent.click(screen.getByText('Cancelar'));
     expect(onCancel).toHaveBeenCalled();
   });
 });

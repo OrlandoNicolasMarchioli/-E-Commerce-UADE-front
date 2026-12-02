@@ -14,11 +14,11 @@ describe('ProductPreviewCard', () => {
 
   it('shows In Stock when stock > 0', () => {
     render(<ProductPreviewCard name="Headphones" price="99.99" stock={5} />);
-    expect(screen.getByText('In Stock')).toBeInTheDocument();
+    expect(screen.getByText('En stock')).toBeInTheDocument();
   });
 
   it('shows Out of Stock when stock is 0', () => {
     render(<ProductPreviewCard name="Headphones" price="99.99" stock={0} />);
-    expect(screen.getByText('Out of Stock')).toBeInTheDocument();
+    expect(screen.getByText('Sin stock')).toBeInTheDocument();
   });
 });

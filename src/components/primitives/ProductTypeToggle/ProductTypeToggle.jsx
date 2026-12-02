@@ -1,8 +1,8 @@
 import '../../ui.css';
 
 const OPTIONS = [
-  { value: 'PHYSICAL', icon: '📦', label: 'Physical product', sub: 'Has stock · Can be shipped' },
-  { value: 'SERVICE',  icon: '🎓', label: 'Service',          sub: 'Class, tutoring, consulting' },
+  { value: 'PHYSICAL', icon: '📦', label: 'Producto físico', sub: 'Tiene stock · Se puede enviar' },
+  { value: 'SERVICE',  icon: '🎓', label: 'Servicio',        sub: 'Clases, tutorías, asesorías' },
 ];
 
 const ProductTypeToggle = ({ value, onChange }) => (

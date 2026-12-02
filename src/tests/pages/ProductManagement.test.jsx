@@ -138,7 +138,7 @@ describe('Mis publicaciones', () => {
     const user = userEvent.setup();
     renderAt('/my-products');
     await user.click(await screen.findByRole('button', { name: /Eliminar Notebook Lenovo/ }));
-    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancelar' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(calls).toHaveLength(0);
   });
@@ -160,7 +160,7 @@ describe('Publicar producto', () => {
     await fillPhysical(user);
     const photo = new File(['png'], 'termo.png', { type: 'image/png' });
     await user.upload(document.querySelector('input[type="file"]'), photo);
-    expect(await screen.findByAltText('upload-0')).toBeInTheDocument();
+    expect(await screen.findByAltText('Foto nueva 1')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Publicar producto' }));
 
@@ -213,7 +213,7 @@ describe('Publicar producto', () => {
     renderAt('/my-products/new');
     await fillPhysical(user);
     await user.upload(document.querySelector('input[type="file"]'), new File(['x'], 'grande.png', { type: 'image/png' }));
-    await screen.findByAltText('upload-0');
+    await screen.findByAltText('Foto nueva 1');
 
     await user.click(screen.getByRole('button', { name: 'Publicar producto' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('5 MB');

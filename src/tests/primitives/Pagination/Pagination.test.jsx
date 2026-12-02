@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import Pagination from '../../../components/primitives/Pagination/Pagination';
 
-describe('Pagination', () => {
+describe('Paginación', () => {
   it('renders page buttons', () => {
     render(<Pagination currentPage={1} totalPages={5} onPageChange={vi.fn()} />);
     expect(screen.getByText('1')).toBeInTheDocument();
@@ -17,13 +17,13 @@ describe('Pagination', () => {
 
   it('disables prev button on first page', () => {
     render(<Pagination currentPage={1} totalPages={5} onPageChange={vi.fn()} />);
-    const prev = screen.getByLabelText('Previous page');
+    const prev = screen.getByLabelText('Página anterior');
     expect(prev).toBeDisabled();
   });
 
   it('disables next button on last page', () => {
     render(<Pagination currentPage={5} totalPages={5} onPageChange={vi.fn()} />);
-    const next = screen.getByLabelText('Next page');
+    const next = screen.getByLabelText('Página siguiente');
     expect(next).toBeDisabled();
   });
 

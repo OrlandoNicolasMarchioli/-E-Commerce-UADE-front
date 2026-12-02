@@ -10,13 +10,13 @@ describe('HeroBanner', () => {
 
   it('renders CTA button with default label', () => {
     render(<HeroBanner title="Welcome" subtitle="Sub" />);
-    expect(screen.getByText('Shop Now')).toBeInTheDocument();
+    expect(screen.getByText('Comprar ahora')).toBeInTheDocument();
   });
 
   it('calls onCta when button is clicked', () => {
     const onCta = vi.fn();
     render(<HeroBanner title="Welcome" subtitle="Sub" onCta={onCta} />);
-    fireEvent.click(screen.getByText('Shop Now'));
+    fireEvent.click(screen.getByText('Comprar ahora'));
     expect(onCta).toHaveBeenCalled();
   });
 });

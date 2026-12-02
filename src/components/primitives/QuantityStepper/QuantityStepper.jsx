@@ -23,9 +23,9 @@ const QuantityStepper = ({
 
   return (
     <div className="ui-qty-ctrl">
-      <button className="ui-qty-btn" onClick={() => update(qty - 1)} aria-label="Decrease">−</button>
+      <button className="ui-qty-btn" onClick={() => update(qty - 1)} aria-label="Restar">−</button>
       <span className="ui-qty-val">{qty}</span>
-      <button className="ui-qty-btn" onClick={() => update(qty + 1)} aria-label="Increase">+</button>
+      <button className="ui-qty-btn" onClick={() => update(qty + 1)} aria-label="Sumar">+</button>
     </div>
   );
 };

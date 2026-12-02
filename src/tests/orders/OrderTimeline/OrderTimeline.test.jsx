@@ -4,10 +4,10 @@ import OrderTimeline from '../../../components/orders/OrderTimeline/OrderTimelin
 describe('OrderTimeline', () => {
   it('renders all steps', () => {
     render(<OrderTimeline status="SHIPPED" />);
-    expect(screen.getByText('Ordered')).toBeInTheDocument();
-    expect(screen.getByText('Paid')).toBeInTheDocument();
-    expect(screen.getByText('Shipped')).toBeInTheDocument();
-    expect(screen.getByText('Delivered')).toBeInTheDocument();
+    expect(screen.getByText('Pedido')).toBeInTheDocument();
+    expect(screen.getByText('Pagado')).toBeInTheDocument();
+    expect(screen.getByText('Enviado')).toBeInTheDocument();
+    expect(screen.getByText('Entregado')).toBeInTheDocument();
   });
 
   it('renders done dots for steps before current status', () => {
@@ -24,6 +24,6 @@ describe('OrderTimeline', () => {
 
   it('renders cancelled message for CANCELLED status', () => {
     render(<OrderTimeline status="CANCELLED" />);
-    expect(screen.getByText(/cancelled/i)).toBeInTheDocument();
+    expect(screen.getByText(/cancelado/i)).toBeInTheDocument();
   });
 });

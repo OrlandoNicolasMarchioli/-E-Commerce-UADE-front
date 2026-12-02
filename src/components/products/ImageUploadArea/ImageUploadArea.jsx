@@ -34,7 +34,8 @@ const ImageUploadArea = ({ images = [], onAdd, onRemove }) => {
       <input
         ref={inputRef}
         type="file"
-        accept="image/*"
+        // Los mismos formatos que acepta el back (SVG no: puede llevar código).
+        accept="image/jpeg,image/png,image/gif,image/webp"
         multiple
         style={{ display: 'none' }}
         onChange={(e) => handleFiles(e.target.files)}

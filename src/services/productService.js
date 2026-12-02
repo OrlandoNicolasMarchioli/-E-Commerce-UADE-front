@@ -88,3 +88,56 @@ export async function getProductDetail(id) {
     : null;
   return { product, images, reviews, seller };
 }
+
+// ---------- Gestión de productos (requiere sesión) ----------
+// Cualquier usuario logueado publica; editar y borrar solo puede el dueño
+// (el backend responde 403 si no lo es).
+
+/**
+ * Arma el ProductRequestDTO que espera el backend a partir de los datos del
+ * formulario. Los campos que no aplican al tipo van en null (un servicio no
+ * tiene stock; un producto físico no tiene duración ni modalidad).
+ */
+export function toProductRequest(fields) {
+  const isService = fields.type === 'SERVICE';
+  const numberOrNull = (value) => (value === '' || value === null || value === undefined ? null : Number(value));
+  return {
+    name: fields.name?.trim(),
+    description: fields.description?.trim() || null,
+    price: Number(fields.price),
+    type: fields.type,
+    stock: isService ? null : numberOrNull(fields.stock),
+    minutesDuration: isService ? numberOrNull(fields.minutesDuration) : null,
+    attendanceType: isService ? fields.attendanceType || null : null,
+    categoryId: Number(fields.categoryId ?? fields.category?.id),
+  };
+}
+
+/** POST /api/products → crea el producto con el usuario logueado como vendedor. */
+export const createProduct = (fields) => http.post(PRODUCTS.BASE, toProductRequest(fields));
+
+/** PUT /api/products/{id} → reemplaza los datos del producto. */
+export const updateProduct = (id, fields) => http.put(PRODUCTS.BY_ID(id), toProductRequest(fields));
+
+/** Cambia solo el stock: el PUT necesita el producto completo, así que reenvía el resto igual. */
+export const updateProductStock = (product, stock) => updateProduct(product.id, { ...product, stock });
+
+/** DELETE /api/products/{id}. 409 si el producto ya tiene compras. */
+export const deleteProduct = (id) => http.delete(PRODUCTS.BY_ID(id));
+
+/** POST /api/products/{id}/images/upload (multipart) → sube una o más fotos. */
+export function uploadProductImages(productId, files) {
+  const form = new FormData();
+  files.forEach((file) => form.append('files', file));
+  return http.post(PRODUCTS.UPLOAD(productId), form);
+}
+
+/** DELETE /api/products/{productId}/images/{imageId}. */
+export const deleteProductImage = (productId, imageId) =>
+  http.delete(PRODUCTS.IMAGE(productId, imageId));
+
+/** Productos publicados por un usuario, listos para mostrar (con imágenes), de la A a la Z. */
+export async function getMyProducts(userId) {
+  const products = await getProducts();
+  return withCardDetails(products.filter((p) => p.publisherId === userId));
+}

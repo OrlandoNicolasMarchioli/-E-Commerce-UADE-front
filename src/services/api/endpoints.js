@@ -16,6 +16,7 @@ export const PRODUCTS = {
   BY_ID:       (id)                    => `/products/${id}`,
   BY_CATEGORY: (categoryId)            => `/products/category/${categoryId}`,
   IMAGES:      (productId)             => `/products/${productId}/images`,
+  UPLOAD:      (productId)             => `/products/${productId}/images/upload`,
   IMAGE:       (productId, imageId)    => `/products/${productId}/images/${imageId}`,
 };
 

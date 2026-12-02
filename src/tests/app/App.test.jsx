@@ -80,6 +80,23 @@ describe('App · rutas', () => {
     await waitFor(() => expect(document.querySelectorAll('.ui-product-card').length).toBeGreaterThan(0));
   });
 
+  it.each(['/my-products', '/my-products/new', '/my-products/1/edit'])(
+    '%s sin sesión redirige al login', (path) => {
+      renderAt(path);
+      expect(screen.getByRole('heading', { level: 1, name: 'Iniciar sesión' })).toBeInTheDocument();
+    },
+  );
+
+  it('con sesión, "Mis publicaciones" de la navbar lleva a la gestión de productos', async () => {
+    localStorage.setItem('auth_user', JSON.stringify({ id: 1, firstName: 'Ana', lastName: 'Gómez', role: 'USER' }));
+    localStorage.setItem('auth_token', 'jwt');
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.click(screen.getAllByRole('link', { name: 'Mis publicaciones' })[0]);
+    expect(screen.getByRole('heading', { level: 1, name: 'Mis publicaciones' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Cuaderno Rivadavia/ })).toBeInTheDocument();
+  });
+
   it('/products/:id muestra el detalle del producto dentro del layout público', async () => {
     renderAt('/products/5');
     expect(await screen.findByRole('heading', { level: 1, name: /Pack de lapiceras BIC/ })).toBeInTheDocument();

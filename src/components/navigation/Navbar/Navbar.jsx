@@ -42,6 +42,7 @@ const Navbar = ({ user = null, cartCount = 0, isAdmin = false,
         {user ? (
           <>
             <a className="ui-navbar-link" {...link('/my-orders')}>My orders</a>
+            <a className="ui-navbar-link" {...link('/my-products')}>Mis publicaciones</a>
             <span className="ui-navbar-link" style={{ color: '#fff', fontWeight: 700 }}>
               {user.firstName}
             </span>

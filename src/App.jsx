@@ -14,6 +14,7 @@ import OrderDetailPage from './pages/OrderDetailPage/OrderDetailPage';
 import ProfilePage from './pages/ProfilePage/ProfilePage';
 import AdminProductsPage from './pages/AdminProductsPage/AdminProductsPage';
 import ProductFormPage from './pages/ProductFormPage/ProductFormPage';
+import MyProductsPage from './pages/MyProductsPage/MyProductsPage';
 import AdminCategoriesPage from './pages/AdminCategoriesPage/AdminCategoriesPage';
 import AdminUsersPage from './pages/AdminUsersPage/AdminUsersPage';
 import AdminOrdersPage from './pages/AdminOrdersPage/AdminOrdersPage';
@@ -35,6 +36,9 @@ function App() {
           <Route path="cart" element={<CartPage />} />
           <Route path="my-orders" element={<MyOrdersPage />} />
           <Route path="my-orders/:id" element={<OrderDetailPage />} />
+          <Route path="my-products" element={<MyProductsPage />} />
+          <Route path="my-products/new" element={<ProductFormPage />} />
+          <Route path="my-products/:id/edit" element={<ProductFormPage />} />
         </Route>
         <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<NotFoundPage />} />

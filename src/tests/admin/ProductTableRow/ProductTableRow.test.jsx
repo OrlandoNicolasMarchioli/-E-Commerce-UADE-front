@@ -20,14 +20,14 @@ describe('ProductTableRow', () => {
   it('calls onEdit when edit button is clicked', () => {
     const onEdit = vi.fn();
     renderRow({ onEdit });
-    fireEvent.click(screen.getByText('Edit'));
+    fireEvent.click(screen.getByText('Editar'));
     expect(onEdit).toHaveBeenCalledWith(product);
   });
 
   it('calls onDelete when delete button is clicked', () => {
     const onDelete = vi.fn();
     renderRow({ onDelete });
-    fireEvent.click(screen.getByText('Delete'));
+    fireEvent.click(screen.getByText('Eliminar'));
     expect(onDelete).toHaveBeenCalledWith(product);
   });
 });

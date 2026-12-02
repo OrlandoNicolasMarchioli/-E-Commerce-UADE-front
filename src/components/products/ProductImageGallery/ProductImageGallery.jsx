@@ -10,7 +10,7 @@ const ProductImageGallery = ({ images = [] }) => {
     <div className="ui-gallery">
       <div className="ui-gallery-main">
         {active?.url
-          ? <img src={active.url} alt={`Image ${activeIndex + 1}`} />
+          ? <img src={active.url} alt={`Foto ${activeIndex + 1}`} />
           : '📷 Main image'}
       </div>
       {images.length > 1 && (
@@ -21,10 +21,10 @@ const ProductImageGallery = ({ images = [] }) => {
               className={`ui-gallery-thumb${i === activeIndex ? ' ui-gallery-thumb--active' : ''}`}
               onClick={() => setActiveIndex(i)}
               role="button"
-              aria-label={`Thumbnail ${i + 1}`}
+              aria-label={`Miniatura ${i + 1}`}
               tabIndex={0}
             >
-              {img.url ? <img src={img.url} alt={`Thumbnail ${i + 1}`} /> : i + 1}
+              {img.url ? <img src={img.url} alt={`Miniatura ${i + 1}`} /> : i + 1}
             </div>
           ))}
         </div>

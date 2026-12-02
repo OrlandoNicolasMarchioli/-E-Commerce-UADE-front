@@ -1,7 +1,7 @@
 import '../../ui.css';
 
 /** Admin table toolbar with an optional search input, optional children slot (e.g. filters), and an optional Add button. */
-const AdminToolbar = ({ searchPlaceholder = 'Search…', onSearch, onAdd, addLabel = 'Add', children }) => (
+const AdminToolbar = ({ searchPlaceholder = 'Buscar…', onSearch, onAdd, addLabel = 'Agregar', children }) => (
   <div className="ui-admin-toolbar">
     {onSearch && (
       <div className="ui-search-box" style={{ flex: 1 }}>

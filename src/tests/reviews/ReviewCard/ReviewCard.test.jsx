@@ -23,18 +23,18 @@ describe('ReviewCard', () => {
 
   it('renders edit button when isOwner is true', () => {
     render(<ReviewCard review={review} isOwner />);
-    expect(screen.getByText(/Edit/)).toBeInTheDocument();
+    expect(screen.getByText(/Editar/)).toBeInTheDocument();
   });
 
   it('does not render edit button when isOwner is false', () => {
     render(<ReviewCard review={review} />);
-    expect(screen.queryByText(/Edit/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Editar/)).not.toBeInTheDocument();
   });
 
   it('calls onEdit when edit button is clicked', () => {
     const onEdit = vi.fn();
     render(<ReviewCard review={review} isOwner onEdit={onEdit} />);
-    fireEvent.click(screen.getByText(/Edit/));
+    fireEvent.click(screen.getByText(/Editar/));
     expect(onEdit).toHaveBeenCalledWith(review);
   });
 });

@@ -9,7 +9,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 
 const LoginPage = () => {
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, sessionExpired } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -53,6 +53,12 @@ const LoginPage = () => {
     <div className="p2-auth">
       <div className="ui-auth-card">
         <h1>Iniciar sesión</h1>
+
+        {sessionExpired && (
+          <p role="status" className="p2-demo-note">
+            Tu sesión venció. Iniciá sesión de nuevo para continuar.
+          </p>
+        )}
 
         <form
           onSubmit={handleSubmit}

@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
-const initial = { firstName: '', lastName: '', email: '', regNumber: '', password: '', confirm: '' };
+const initial = { username: '', firstName: '', lastName: '', email: '', regNumber: '', password: '', confirm: '' };
+
+// Mismas reglas que valida el backend.
+const USERNAME_PATTERN = /^[A-Za-z0-9._-]{3,30}$/;
 
 const RegisterPage = () => {
   const { register, isAuthenticated } = useAuth();
@@ -16,6 +19,10 @@ const RegisterPage = () => {
   const submit = async (event) => {
     event.preventDefault();
     if (loading) return;
+    if (!USERNAME_PATTERN.test(form.username.trim())) {
+      setError('El nombre de usuario tiene que tener entre 3 y 30 caracteres: letras, números, punto, guion o guion bajo');
+      return;
+    }
     if (form.password !== form.confirm) {
       setError('Las contraseñas no coinciden');
       return;
@@ -24,8 +31,8 @@ const RegisterPage = () => {
     setLoading(true);
     try {
       // Usamos las mismas claves que RegisterRequestDTO (sin confirm).
-      const { firstName, lastName, email, regNumber, password } = form;
-      await register({ firstName: firstName.trim(), lastName: lastName.trim(),
+      const { username, firstName, lastName, email, regNumber, password } = form;
+      await register({ username: username.trim(), firstName: firstName.trim(), lastName: lastName.trim(),
         email: email.trim(), regNumber: regNumber.trim(), password });
       navigate('/', { replace: true });
     } catch (e) {
@@ -36,6 +43,7 @@ const RegisterPage = () => {
   };
 
   const fields = [
+    ['username', 'Nombre de usuario', 'text', 'username'],
     ['firstName', 'Nombre', 'text', 'given-name'],
     ['lastName', 'Apellido', 'text', 'family-name'],
     ['email', 'Email', 'email', 'email'],

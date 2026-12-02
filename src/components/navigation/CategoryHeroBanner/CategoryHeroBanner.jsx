@@ -8,7 +8,7 @@ const CategoryHeroBanner = ({ icon, title, description, productCount }) => (
       <div className="ui-cat-hero-title">{title}</div>
       <div className="ui-cat-hero-sub">{description}</div>
       {productCount != null && (
-        <span className="ui-cat-hero-pill">{productCount} products</span>
+        <span className="ui-cat-hero-pill">{productCount} productos</span>
       )}
     </div>
   </div>

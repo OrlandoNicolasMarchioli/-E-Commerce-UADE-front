@@ -3,8 +3,8 @@ import AdminToolbar from '../../../components/admin/AdminToolbar/AdminToolbar';
 
 describe('AdminToolbar', () => {
   it('renders search box when onSearch provided', () => {
-    render(<AdminToolbar onSearch={vi.fn()} searchPlaceholder="Search products" />);
-    expect(screen.getByPlaceholderText('Search products')).toBeInTheDocument();
+    render(<AdminToolbar onSearch={vi.fn()} searchPlaceholder="Buscar productos" />);
+    expect(screen.getByPlaceholderText('Buscar productos')).toBeInTheDocument();
   });
 
   it('calls onSearch when input changes', () => {

@@ -7,14 +7,14 @@ const OrderTableRow = ({ order, onView, onUpdateStatus }) => (
     <td>#{order.id}</td>
     <td>{order.customer}</td>
     <td>{order.date}</td>
-    <td>{order.items} item{order.items !== 1 ? 's' : ''}</td>
+    <td>{order.items} producto{order.items !== 1 ? 's' : ''}</td>
     <td>${Number(order.total).toFixed(2)}</td>
     <td><OrderStatusBadge status={order.status} /></td>
     <td>
       <div className="ui-tr-actions">
-        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onView?.(order)}>View</button>
+        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onView?.(order)}>Ver</button>
         {onUpdateStatus && (
-          <button className="ui-btn ui-btn--outline ui-btn--sm" onClick={() => onUpdateStatus?.(order)}>Update</button>
+          <button className="ui-btn ui-btn--outline ui-btn--sm" onClick={() => onUpdateStatus?.(order)}>Actualizar</button>
         )}
       </div>
     </td>

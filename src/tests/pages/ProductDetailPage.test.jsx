@@ -61,7 +61,7 @@ describe('ProductDetailPage · producto físico con imágenes y reseñas', () =>
     await loaded(/Notebook Lenovo/);
     const main = document.querySelector('.ui-gallery-main img');
     const firstSrc = main.getAttribute('src');
-    await user.click(screen.getByRole('button', { name: 'Thumbnail 2' }));
+    await user.click(screen.getByRole('button', { name: 'Miniatura 2' }));
     expect(document.querySelector('.ui-gallery-main img').getAttribute('src')).not.toBe(firstSrc);
   });
 
@@ -69,7 +69,7 @@ describe('ProductDetailPage · producto físico con imágenes y reseñas', () =>
     renderAt('/products/1');
     await loaded(/Notebook Lenovo/);
     const section = screen.getByRole('region', { name: 'Reseñas del producto' });
-    expect(within(section).getByText(/\d+ reviews/)).toBeInTheDocument();
+    expect(within(section).getByText(/\d+ reseñas/)).toBeInTheDocument();
     const reviews = readData('reviews').filter((r) => r.productId === 1);
     expect(section.querySelectorAll('.ui-review-card')).toHaveLength(reviews.length);
     expect(within(section).getAllByText(new RegExp(fullName(reviews[0].userId))).length).toBeGreaterThan(0);
@@ -87,7 +87,7 @@ describe('ProductDetailPage · producto físico con imágenes y reseñas', () =>
     const user = userEvent.setup();
     renderAt('/products/1');
     await loaded(/Notebook Lenovo/);
-    await user.click(screen.getByRole('button', { name: 'Add to cart' }));
+    await user.click(screen.getByRole('button', { name: 'Agregar al carrito' }));
     expect(screen.getByTestId('where')).toHaveTextContent('/login');
     expect(screen.queryByText('Agregado al carrito')).not.toBeInTheDocument();
   });
@@ -98,8 +98,8 @@ describe('ProductDetailPage · casos particulares', () => {
     renderAt('/products/4');
     await loaded(/Mochila/);
     expect(screen.getAllByText(/Sin stock|Out of stock/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Buy now' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Add to cart' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Comprar ahora' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Agregar al carrito' })).toBeDisabled();
   });
 
   it('producto sin imágenes ni reseñas: muestra placeholders y mensaje vacío', async () => {
@@ -120,9 +120,9 @@ describe('ProductDetailPage · casos particulares', () => {
     await loaded(/Clases particulares/);
     expect(screen.getByRole('row', { name: /Duración 60 minutos/ })).toBeInTheDocument();
     expect(screen.getByRole('row', { name: /Modalidad Virtual/ })).toBeInTheDocument();
-    expect(screen.queryByText('Quantity:')).not.toBeInTheDocument();
+    expect(screen.queryByText('Cantidad:')).not.toBeInTheDocument();
     expect(screen.queryByText(/null/)).not.toBeInTheDocument();
-    expect(screen.getByText('✓ Available')).toBeInTheDocument();
+    expect(screen.getByText('✓ Disponible')).toBeInTheDocument();
   });
 
   it('pocas unidades: muestra la advertencia de stock bajo', async () => {

@@ -6,7 +6,7 @@ const Modal = ({
   children,
   onConfirm,
   onCancel,
-  confirmLabel = 'Confirm',
+  confirmLabel = 'Confirmar',
   variant = 'default',
 }) => (
   <div className="ui-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -15,7 +15,7 @@ const Modal = ({
       {children}
       <div className="ui-modal-actions">
         <button className="ui-btn ui-btn--ghost ui-btn--md" style={{ flex: 1 }} onClick={onCancel}>
-          Cancel
+          Cancelar
         </button>
         <button
           className={`ui-btn ui-btn--${variant === 'danger' ? 'danger' : 'primary'} ui-btn--md`}

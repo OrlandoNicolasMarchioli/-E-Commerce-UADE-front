@@ -17,17 +17,17 @@ const UserTableRow = ({ user, onEdit, onToggleBlock }) => (
     <td>
       {/* Reusing the stock badge variants as a quick Active/Blocked visual indicator */}
       <span className={`ui-badge ui-badge--${user.blocked ? 'out-of-stock' : 'in-stock'}`}>
-        {user.blocked ? 'Blocked' : 'Active'}
+        {user.blocked ? 'Bloqueado' : 'Activo'}
       </span>
     </td>
     <td>
       <div className="ui-tr-actions">
-        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onEdit?.(user)}>Edit</button>
+        <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={() => onEdit?.(user)}>Editar</button>
         <button
           className={`ui-btn ${user.blocked ? 'ui-btn--outline' : 'ui-btn--danger'} ui-btn--sm`}
           onClick={() => onToggleBlock?.(user)}
         >
-          {user.blocked ? 'Unblock' : 'Block'}
+          {user.blocked ? 'Desbloquear' : 'Bloquear'}
         </button>
       </div>
     </td>

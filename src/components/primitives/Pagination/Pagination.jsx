@@ -13,12 +13,12 @@ const buildPages = (current, total) => {
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   const pages = buildPages(currentPage, totalPages);
   return (
-    <nav className="ui-pagination" aria-label="Pagination">
+    <nav className="ui-pagination" aria-label="Paginación">
       <button
         className="ui-pg-btn"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        aria-label="Previous page"
+        aria-label="Página anterior"
       >‹</button>
 
       {pages.map((p, i) =>
@@ -40,7 +40,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         className="ui-pg-btn"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        aria-label="Next page"
+        aria-label="Página siguiente"
       >›</button>
     </nav>
   );

@@ -16,13 +16,13 @@ describe('ProductImageGallery', () => {
 
   it('renders thumbnails for multiple images', () => {
     render(<ProductImageGallery images={images} />);
-    const thumbs = screen.getAllByRole('button', { name: /Thumbnail/ });
+    const thumbs = screen.getAllByRole('button', { name: /Miniatura/ });
     expect(thumbs).toHaveLength(images.length);
   });
 
   it('changes active thumbnail when clicked', () => {
     render(<ProductImageGallery images={images} />);
-    const thumb2 = screen.getByLabelText('Thumbnail 2');
+    const thumb2 = screen.getByLabelText('Miniatura 2');
     fireEvent.click(thumb2);
     expect(thumb2).toHaveClass('ui-gallery-thumb--active');
   });

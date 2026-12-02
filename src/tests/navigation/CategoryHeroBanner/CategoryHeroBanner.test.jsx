@@ -10,7 +10,7 @@ describe('CategoryHeroBanner', () => {
 
   it('renders product count when provided', () => {
     render(<CategoryHeroBanner icon="💻" title="Electronics" productCount={42} />);
-    expect(screen.getByText('42 products')).toBeInTheDocument();
+    expect(screen.getByText('42 productos')).toBeInTheDocument();
   });
 
   it('does not render product count when not provided', () => {

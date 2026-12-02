@@ -2,9 +2,9 @@ import '../../ui.css';
 
 // Maps each non-terminal status to the next state and the button label for the transition
 const TRANSITIONS = {
-  PENDING: { next: 'PAID',      label: 'Mark as paid',      from: 'PENDING',   to: 'PAID' },
-  PAID:    { next: 'SHIPPED',   label: 'Mark as shipped',   from: 'PAID',      to: 'SHIPPED' },
-  SHIPPED: { next: 'DELIVERED', label: 'Mark as delivered', from: 'SHIPPED',   to: 'DELIVERED' },
+  PENDING: { next: 'PAID',      label: 'Marcar como pagado',    from: 'PENDIENTE', to: 'PAGADO' },
+  PAID:    { next: 'SHIPPED',   label: 'Marcar como enviado',   from: 'PAGADO',    to: 'ENVIADO' },
+  SHIPPED: { next: 'DELIVERED', label: 'Marcar como entregado', from: 'ENVIADO',   to: 'ENTREGADO' },
 };
 
 /** Action control for advancing an order to the next status; shows a disabled "Final state" button for terminal statuses. */
@@ -16,7 +16,7 @@ const OrderStatusAction = ({ orderId, currentStatus, onAdvance }) => {
     return (
       <div className="ui-order-action">
         <button className="ui-btn ui-btn--ghost ui-btn--sm ui-btn--disabled" disabled>
-          Final state
+          Estado final
         </button>
       </div>
     );

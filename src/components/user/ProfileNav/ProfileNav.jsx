@@ -2,11 +2,11 @@ import '../../ui.css';
 
 // Default nav items used when no custom items are passed; covers the common profile actions
 const DEFAULT_ITEMS = [
-  { id: 'edit',     label: '✏️ Edit profile' },
-  { id: 'password', label: '🔒 Change password' },
-  { id: 'orders',   label: '📦 My orders' },
-  { id: 'products', label: '🏷️ My listings' },
-  { id: 'logout',   label: '🚪 Sign out', danger: true },
+  { id: 'edit',     label: '✏️ Editar perfil' },
+  { id: 'password', label: '🔒 Cambiar contraseña' },
+  { id: 'orders',   label: '📦 Mis compras' },
+  { id: 'products', label: '🏷️ Mis publicaciones' },
+  { id: 'logout',   label: '🚪 Cerrar sesión', danger: true },
 ];
 
 /** Vertical navigation list for the user profile section; items with danger=true render in a destructive color. */

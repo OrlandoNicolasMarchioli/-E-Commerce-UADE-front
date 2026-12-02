@@ -20,15 +20,15 @@ const ProductFormCard = ({ initialValues, categories = [], onSubmit, onCancel })
   return (
     <form className="ui-card" onSubmit={handleSubmit} style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="ui-form-group">
-        <label className="ui-label">Product name</label>
-        <input className="ui-input" type="text" placeholder="e.g. Wireless Headphones" value={form.name} onChange={set('name')} required />
+        <label className="ui-label">Nombre del producto</label>
+        <input className="ui-input" type="text" placeholder="Ej. Auriculares inalámbricos" value={form.name} onChange={set('name')} required />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         <div className="ui-form-group">
-          <label className="ui-label">Category</label>
+          <label className="ui-label">Categoría</label>
           <select className="ui-select" value={form.category} onChange={set('category')} required>
-            <option value="">Select category</option>
+            <option value="">Elegí una categoría</option>
             {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
           </select>
         </div>
@@ -44,12 +44,12 @@ const ProductFormCard = ({ initialValues, categories = [], onSubmit, onCancel })
       </div>
 
       <div className="ui-form-group">
-        <label className="ui-label">Description</label>
-        <textarea className="ui-textarea" rows={3} placeholder="Describe the product…" value={form.description} onChange={set('description')} />
+        <label className="ui-label">Descripción</label>
+        <textarea className="ui-textarea" rows={3} placeholder="Describí el producto…" value={form.description} onChange={set('description')} />
       </div>
 
       <div className="ui-form-group">
-        <label className="ui-label">Images</label>
+        <label className="ui-label">Fotos</label>
         <ImageUploadArea
           images={images}
           onAdd={(img) => setImages((prev) => [...prev, img])}
@@ -58,8 +58,8 @@ const ProductFormCard = ({ initialValues, categories = [], onSubmit, onCancel })
       </div>
 
       <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-        {onCancel && <button type="button" className="ui-btn ui-btn--outline ui-btn--md" onClick={onCancel}>Cancel</button>}
-        <button type="submit" className="ui-btn ui-btn--primary ui-btn--md">Save product</button>
+        {onCancel && <button type="button" className="ui-btn ui-btn--outline ui-btn--md" onClick={onCancel}>Cancelar</button>}
+        <button type="submit" className="ui-btn ui-btn--primary ui-btn--md">Guardar producto</button>
       </div>
     </form>
   );

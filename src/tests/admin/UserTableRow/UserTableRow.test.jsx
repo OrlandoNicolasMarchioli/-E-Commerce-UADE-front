@@ -19,18 +19,18 @@ describe('UserTableRow', () => {
 
   it('shows Active badge for unblocked user', () => {
     renderRow();
-    expect(screen.getByText('Active')).toBeInTheDocument();
+    expect(screen.getByText('Activo')).toBeInTheDocument();
   });
 
   it('shows Blocked badge for blocked user', () => {
     renderRow({ user: { ...user, blocked: true } });
-    expect(screen.getByText('Blocked')).toBeInTheDocument();
+    expect(screen.getByText('Bloqueado')).toBeInTheDocument();
   });
 
   it('calls onToggleBlock when block button is clicked', () => {
     const onToggleBlock = vi.fn();
     renderRow({ onToggleBlock });
-    fireEvent.click(screen.getByText('Block'));
+    fireEvent.click(screen.getByText('Bloquear'));
     expect(onToggleBlock).toHaveBeenCalledWith(user);
   });
 });

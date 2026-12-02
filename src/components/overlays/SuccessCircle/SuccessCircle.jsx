@@ -10,10 +10,10 @@ const SuccessCircle = ({ orderId }) => (
       color: 'var(--color-success)',
       marginBottom: 6,
     }}>
-      Order confirmed!
+      ¡Pedido confirmado!
     </div>
     <div style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-neutral-600)' }}>
-      Your purchase has been registered successfully.
+      Tu compra se registró correctamente.
     </div>
     {orderId && (
       <div style={{ marginTop: 12 }}>
@@ -25,7 +25,7 @@ const SuccessCircle = ({ orderId }) => (
           fontSize: 'var(--font-size-sm)',
           fontWeight: 'var(--font-weight-bold)',
         }}>
-          Order #{orderId}
+          Pedido #{orderId}
         </span>
       </div>
     )}

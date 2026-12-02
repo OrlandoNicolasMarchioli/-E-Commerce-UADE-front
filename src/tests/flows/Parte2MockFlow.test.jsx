@@ -96,7 +96,7 @@ it('al iniciar con sesión, el contador de la navbar sale del carrito de la base
   login();
   backend.items = [{ ...NOTEBOOK, quantity: 3 }];
   renderRoute('/');
-  expect(await screen.findByRole('button', { name: 'Cart (3 items)' })).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Carrito (3 productos)' })).toBeInTheDocument();
 });
 
 it('agregar desde el detalle hace POST y actualiza el contador', async () => {
@@ -105,10 +105,10 @@ it('agregar desde el detalle hace POST y actualiza el contador', async () => {
   renderRoute('/products/1');
   expect(await screen.findByRole('heading', { name: /Notebook Lenovo/ })).toBeInTheDocument();
 
-  await user.click(screen.getByRole('button', { name: 'Add to cart' }));
+  await user.click(screen.getByRole('button', { name: 'Agregar al carrito' }));
 
   expect(await screen.findByText('Agregado al carrito')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Cart (1 items)' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Carrito (1 productos)' })).toBeInTheDocument();
   expect(callsTo('POST', '/api/cart/items')[0].body).toEqual({ productId: 1, quantity: 1 });
 });
 
@@ -119,7 +119,7 @@ it('si el backend rechaza el agregado, muestra el error y no confirma', async ()
   expect(await screen.findByRole('heading', { name: /Notebook Lenovo/ })).toBeInTheDocument();
   backend.failWith = [409, 'Stock insuficiente'];
 
-  await user.click(screen.getByRole('button', { name: 'Add to cart' }));
+  await user.click(screen.getByRole('button', { name: 'Agregar al carrito' }));
 
   expect(await screen.findByText('Stock insuficiente')).toBeInTheDocument();
   expect(screen.queryByText('Agregado al carrito')).not.toBeInTheDocument();
@@ -132,9 +132,9 @@ it('la página del carrito muestra lo guardado y permite cambiar la cantidad', a
   renderRoute('/cart');
   const item = (await screen.findByText(NOTEBOOK.productName)).closest('.ui-cart-item');
 
-  await user.click(within(item).getByRole('button', { name: 'Increase' }));
+  await user.click(within(item).getByRole('button', { name: 'Sumar' }));
 
-  await waitFor(() => expect(screen.getByRole('button', { name: 'Cart (2 items)' })).toBeInTheDocument());
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Carrito (2 productos)' })).toBeInTheDocument());
   expect(callsTo('PUT', '/api/cart/items/1')[0].body).toEqual({ quantity: 2 });
 });
 
@@ -145,7 +145,7 @@ it('eliminar un ítem hace DELETE y deja el carrito vacío', async () => {
   renderRoute('/cart');
   await screen.findByText(NOTEBOOK.productName);
 
-  await user.click(screen.getByRole('button', { name: /Remove/ }));
+  await user.click(screen.getByRole('button', { name: /Quitar/ }));
 
   expect(await screen.findByText('Tu carrito está vacío')).toBeInTheDocument();
   expect(callsTo('DELETE', '/api/cart/items/1')).toHaveLength(1);
@@ -171,10 +171,10 @@ it('confirmar la compra hace POST /api/orders y muestra el detalle de la orden',
   renderRoute('/cart');
   await screen.findByText(NOTEBOOK.productName);
 
-  await user.click(screen.getByRole('button', { name: 'Confirm purchase' }));
-  await user.click(screen.getByRole('button', { name: 'Confirm', exact: true }));
+  await user.click(screen.getByRole('button', { name: 'Confirmar compra' }));
+  await user.click(screen.getByRole('button', { name: 'Confirmar', exact: true }));
 
   expect(await screen.findByRole('heading', { name: /Detalle de compra/ })).toBeInTheDocument();
   expect(callsTo('POST', '/api/orders')).toHaveLength(1);
-  await waitFor(() => expect(screen.getByRole('button', { name: 'Cart (0 items)' })).toBeInTheDocument());
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Carrito (0 productos)' })).toBeInTheDocument());
 });

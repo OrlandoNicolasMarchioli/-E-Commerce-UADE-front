@@ -17,18 +17,18 @@ describe('OrderCard', () => {
 
   it('renders status badge', () => {
     render(<OrderCard order={order} />);
-    expect(screen.getByText('SHIPPED')).toBeInTheDocument();
+    expect(screen.getByText('ENVIADO')).toBeInTheDocument();
   });
 
   it('renders view details button', () => {
     render(<OrderCard order={order} />);
-    expect(screen.getByText(/View details/)).toBeInTheDocument();
+    expect(screen.getByText(/Ver detalle/)).toBeInTheDocument();
   });
 
   it('calls onClick when view details is clicked', () => {
     const onClick = vi.fn();
     render(<OrderCard order={order} onClick={onClick} />);
-    fireEvent.click(screen.getByText(/View details/));
+    fireEvent.click(screen.getByText(/Ver detalle/));
     expect(onClick).toHaveBeenCalledWith(order.id);
   });
 });

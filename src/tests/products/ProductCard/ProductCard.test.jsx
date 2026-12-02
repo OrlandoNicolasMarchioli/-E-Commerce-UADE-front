@@ -24,11 +24,11 @@ describe('ProductCard', () => {
 
   it('shows out of stock label when stock is 0', () => {
     render(<ProductCard product={outOfStockProduct} />);
-    expect(screen.getAllByText('Out of stock').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Sin stock').length).toBeGreaterThan(0);
   });
 
-  it('shows stock count when in stock', () => {
+  it('shows stock count when en stock', () => {
     render(<ProductCard product={product} />);
-    expect(screen.getByText(/10 in stock/)).toBeInTheDocument();
+    expect(screen.getByText(/10 en stock/)).toBeInTheDocument();
   });
 });

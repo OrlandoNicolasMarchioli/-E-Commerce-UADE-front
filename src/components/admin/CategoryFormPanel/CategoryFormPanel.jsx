@@ -20,21 +20,21 @@ const CategoryFormPanel = ({ initialValues, onSubmit, onCancel }) => {
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 80px', gap: 12 }}>
           <div className="ui-form-group">
-            <label className="ui-label">Category name</label>
-            <input className="ui-input" type="text" placeholder="e.g. Electronics" value={form.name} onChange={set('name')} required />
+            <label className="ui-label">Nombre de la categoría</label>
+            <input className="ui-input" type="text" placeholder="Ej. Electrónica" value={form.name} onChange={set('name')} required />
           </div>
           <div className="ui-form-group">
-            <label className="ui-label">Icon</label>
+            <label className="ui-label">Ícono</label>
             <input className="ui-input" type="text" placeholder="📦" value={form.icon} onChange={set('icon')} maxLength={4} style={{ textAlign: 'center', fontSize: '1.4rem' }} />
           </div>
         </div>
         <div className="ui-form-group">
-          <label className="ui-label">Description</label>
-          <textarea className="ui-textarea" rows={2} placeholder="Short description…" value={form.description} onChange={set('description')} />
+          <label className="ui-label">Descripción</label>
+          <textarea className="ui-textarea" rows={2} placeholder="Descripción breve…" value={form.description} onChange={set('description')} />
         </div>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-          {onCancel && <button type="button" className="ui-btn ui-btn--outline ui-btn--md" onClick={onCancel}>Cancel</button>}
-          <button type="submit" className="ui-btn ui-btn--primary ui-btn--md">Save category</button>
+          {onCancel && <button type="button" className="ui-btn ui-btn--outline ui-btn--md" onClick={onCancel}>Cancelar</button>}
+          <button type="submit" className="ui-btn ui-btn--primary ui-btn--md">Guardar categoría</button>
         </div>
       </form>
     </div>

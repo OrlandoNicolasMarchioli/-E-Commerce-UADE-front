@@ -7,13 +7,13 @@ import { useAuth } from '../context/AuthContext';
 import { fetchCart, resetCart, selectCartCount } from '../features/cart/cartSlice';
 
 const FOOTER_COLUMNS = [
-  { heading: 'Shop', links: [
-    { label: 'Home', href: '/' }, { label: 'Search products', href: '/search' },
-    { label: 'My cart', href: '/cart' },
+  { heading: 'Tienda', links: [
+    { label: 'Inicio', href: '/' }, { label: 'Buscar productos', href: '/search' },
+    { label: 'Mi carrito', href: '/cart' },
   ] },
-  { heading: 'Account', links: [
-    { label: 'Sign in', href: '/login' }, { label: 'Sign up', href: '/register' },
-    { label: 'My orders', href: '/my-orders' },
+  { heading: 'Cuenta', links: [
+    { label: 'Iniciar sesión', href: '/login' }, { label: 'Registrarse', href: '/register' },
+    { label: 'Mis compras', href: '/my-orders' },
     { label: 'Mis publicaciones', href: '/my-products' },
   ] },
   { heading: 'UADE E-Commerce', links: [{ label: 'Aplicaciones Interactivas · 2C-2026' }] },

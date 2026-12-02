@@ -6,7 +6,7 @@ const categories = [{ value: 'electronics', label: 'Electronics' }];
 describe('ProductFormCard', () => {
   it('renders name input', () => {
     render(<ProductFormCard categories={categories} />);
-    expect(screen.getByPlaceholderText('e.g. Wireless Headphones')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Ej. Auriculares inalámbricos')).toBeInTheDocument();
   });
 
   it('renders category select', () => {
@@ -21,14 +21,14 @@ describe('ProductFormCard', () => {
 
   it('renders save and cancel buttons', () => {
     render(<ProductFormCard categories={categories} onCancel={vi.fn()} />);
-    expect(screen.getByText('Save product')).toBeInTheDocument();
-    expect(screen.getByText('Cancel')).toBeInTheDocument();
+    expect(screen.getByText('Guardar producto')).toBeInTheDocument();
+    expect(screen.getByText('Cancelar')).toBeInTheDocument();
   });
 
   it('calls onCancel when cancel button is clicked', () => {
     const onCancel = vi.fn();
     render(<ProductFormCard categories={categories} onCancel={onCancel} />);
-    fireEvent.click(screen.getByText('Cancel'));
+    fireEvent.click(screen.getByText('Cancelar'));
     expect(onCancel).toHaveBeenCalled();
   });
 });

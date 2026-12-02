@@ -5,7 +5,7 @@ const SearchInput = ({
   value: externalValue,
   onChange,
   onSearch,
-  placeholder = 'Search products...',
+  placeholder = 'Buscar productos...',
 }) => {
   const isControlled = externalValue !== undefined;
   const [internal, setInternal] = useState('');
@@ -26,9 +26,9 @@ const SearchInput = ({
         onChange={handleChange}
         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
         placeholder={placeholder}
-        aria-label="Search field"
+        aria-label="Campo de búsqueda"
       />
-      <button className="ui-search-btn" onClick={handleSearch} aria-label="Search">🔍</button>
+      <button className="ui-search-btn" onClick={handleSearch} aria-label="Buscar">🔍</button>
     </div>
   );
 };

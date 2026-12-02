@@ -12,6 +12,24 @@ export class ApiError extends Error {
   }
 }
 
+// Evento que se dispara cuando el backend rechaza el token (401): lo escucha
+// AuthContext para cerrar la sesión. Así ningún componente tiene que manejarlo.
+export const SESSION_EXPIRED_EVENT = 'auth:session-expired';
+
+/**
+ * Devuelve cuándo vence el JWT (en milisegundos), leyendo el campo "exp" del
+ * token. Si el token no tiene ese formato, devuelve null.
+ */
+export function getTokenExpiration(token) {
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const { exp } = JSON.parse(atob(payload));
+    return typeof exp === 'number' ? exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
+
 // Token helpers — token is stored in localStorage so it survives page reloads
 export const getToken  = ()      => localStorage.getItem(TOKEN_KEY);
 export const setToken  = (token) => localStorage.setItem(TOKEN_KEY, token);
@@ -44,10 +62,8 @@ async function request(method, path, { body, params, auth = true } = {}) {
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
   const headers = isFormData ? {} : { 'Content-Type': 'application/json' };
 
-  if (auth) {
-    const token = getToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-  }
+  const token = auth ? getToken() : null;
+  if (token) headers['Authorization'] = `Bearer ${token}`;
 
   const response = await fetch(url.toString(), {
     method,
@@ -55,6 +71,11 @@ async function request(method, path, { body, params, auth = true } = {}) {
     // Only include a body for methods that allow one
     body: body === undefined || isFormData ? body : JSON.stringify(body),
   });
+
+  // 401 con token: el token venció o ya no es válido. Avisamos para cerrar la sesión.
+  if (response.status === 401 && token) {
+    window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT));
+  }
 
   if (!response.ok) {
     // Try to extract the server's error message from the JSON body

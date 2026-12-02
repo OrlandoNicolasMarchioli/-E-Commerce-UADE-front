@@ -19,7 +19,7 @@ const UserAvatar = ({ user, size = 'md', color }) => {
     <div
       className={`ui-user-avatar ui-avatar--${size}`}
       style={{ background: bg }}
-      aria-label={`Avatar of ${user?.firstName} ${user?.lastName}`}
+      aria-label={`Avatar de ${user?.firstName} ${user?.lastName}`}
     >
       {initials}
     </div>

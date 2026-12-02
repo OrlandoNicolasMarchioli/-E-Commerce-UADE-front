@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Breadcrumb from '../../../components/navigation/Breadcrumb/Breadcrumb';
 
-describe('Breadcrumb', () => {
+describe('Ruta de navegación', () => {
   const items = [
     { label: 'Home', href: '/' },
     { label: 'Electronics', href: '/electronics' },

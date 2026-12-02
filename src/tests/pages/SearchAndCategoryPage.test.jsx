@@ -54,7 +54,7 @@ describe('SearchPage', () => {
     const user = userEvent.setup();
     renderAt('/search');
     await waitForCards();
-    await user.type(screen.getByRole('textbox', { name: 'Search field' }), 'mochila{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Campo de búsqueda' }), 'mochila{Enter}');
     expect(screen.getByTestId('where')).toHaveTextContent('/search?q=mochila');
     await waitFor(() => expect(cardNames()).toEqual([expect.stringMatching(/Mochila/)]));
   });
@@ -93,7 +93,7 @@ describe('CategoryPage', () => {
     expect(screen.getAllByText('Librería').length).toBeGreaterThan(0);
     const names = cardNames();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' })));
-    expect(screen.getByText(`${names.length} products`)).toBeInTheDocument();
+    expect(screen.getByText(`${names.length} productos`)).toBeInTheDocument();
   });
 
   it('cambiar de categoría navega a la otra', async () => {

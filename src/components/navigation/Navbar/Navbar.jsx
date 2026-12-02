@@ -17,10 +17,10 @@ const Navbar = ({ user = null, cartCount = 0, isAdmin = false,
       <nav className="ui-navbar">
         <span className="ui-navbar-logo">UADE <span className="ui-admin-badge">ADMIN</span></span>
         <div className="ui-navbar-actions">
-          <a className="ui-navbar-link" {...link('/admin/categories')}>Categories</a>
-          <a className="ui-navbar-link" {...link('/admin/products')}>Products</a>
-          <a className="ui-navbar-link" {...link('/admin/orders')}>Orders</a>
-          <a className="ui-navbar-link" {...link('/admin/users')}>Users</a>
+          <a className="ui-navbar-link" {...link('/admin/categories')}>Categorías</a>
+          <a className="ui-navbar-link" {...link('/admin/products')}>Productos</a>
+          <a className="ui-navbar-link" {...link('/admin/orders')}>Pedidos</a>
+          <a className="ui-navbar-link" {...link('/admin/users')}>Usuarios</a>
           {user && <span className="ui-navbar-link" style={{ color: '#fff', fontWeight: 700 }}>
             {user.firstName} ▾
           </span>}
@@ -33,15 +33,15 @@ const Navbar = ({ user = null, cartCount = 0, isAdmin = false,
     <nav className="ui-navbar">
       <a className="ui-navbar-logo" {...link('/')}>UADE</a>
       <div className="ui-navbar-search">
-        <input type="text" placeholder="Search products..." value={query}
+        <input type="text" placeholder="Buscar productos..." value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && onSearch?.(query)} />
-        <button className="ui-navbar-search-btn" onClick={() => onSearch?.(query)} aria-label="Search">🔍</button>
+        <button className="ui-navbar-search-btn" onClick={() => onSearch?.(query)} aria-label="Buscar">🔍</button>
       </div>
       <div className="ui-navbar-actions">
         {user ? (
           <>
-            <a className="ui-navbar-link" {...link('/my-orders')}>My orders</a>
+            <a className="ui-navbar-link" {...link('/my-orders')}>Mis compras</a>
             <a className="ui-navbar-link" {...link('/my-products')}>Mis publicaciones</a>
             <span className="ui-navbar-link" style={{ color: '#fff', fontWeight: 700 }}>
               {user.firstName}
@@ -50,11 +50,11 @@ const Navbar = ({ user = null, cartCount = 0, isAdmin = false,
           </>
         ) : (
           <>
-            <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={onLogin}>Sign in</button>
-            <button className="ui-btn ui-btn--accent ui-btn--sm" onClick={onRegister}>Sign up</button>
+            <button className="ui-btn ui-btn--ghost ui-btn--sm" onClick={onLogin}>Iniciar sesión</button>
+            <button className="ui-btn ui-btn--accent ui-btn--sm" onClick={onRegister}>Registrarse</button>
           </>
         )}
-        <button className="ui-navbar-cart" onClick={onCart} aria-label={`Cart (${cartCount} items)`}>
+        <button className="ui-navbar-cart" onClick={onCart} aria-label={`Carrito (${cartCount} productos)`}>
           🛒{cartCount > 0 && <span className="ui-cart-badge">{cartCount}</span>}
         </button>
       </div>

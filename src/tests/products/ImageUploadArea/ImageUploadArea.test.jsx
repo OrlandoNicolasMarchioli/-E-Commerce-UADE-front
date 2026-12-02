@@ -4,7 +4,7 @@ import ImageUploadArea from '../../../components/products/ImageUploadArea/ImageU
 describe('ImageUploadArea', () => {
   it('renders upload instructions', () => {
     render(<ImageUploadArea />);
-    expect(screen.getByText('Click or drag to upload images')).toBeInTheDocument();
+    expect(screen.getByText('Hacé clic o arrastrá las fotos acá')).toBeInTheDocument();
   });
 
   it('renders uploaded images', () => {
@@ -17,6 +17,6 @@ describe('ImageUploadArea', () => {
   it('renders remove buttons for uploaded images', () => {
     const images = [{ url: 'img1.jpg' }];
     render(<ImageUploadArea images={images} onRemove={vi.fn()} />);
-    expect(screen.getByLabelText('Remove image')).toBeInTheDocument();
+    expect(screen.getByLabelText('Quitar foto')).toBeInTheDocument();
   });
 });

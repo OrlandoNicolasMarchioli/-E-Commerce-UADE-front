@@ -12,9 +12,9 @@ const ProductCard = ({ product, onClick }) => {
   const imgSrc     = images[0]?.url;
 
   const stockText = () => {
-    if (type === 'SERVICE') return product.minutesDuration ? `${product.minutesDuration} min · Virtual` : 'Service';
-    if (outOfStock) return 'Out of stock';
-    return `✓ ${stock} in stock`;
+    if (type === 'SERVICE') return product.minutesDuration ? `${product.minutesDuration} min · ${product.attendanceType === 'PRESENCIAL' ? 'Presencial' : 'Virtual'}` : 'Servicio';
+    if (outOfStock) return 'Sin stock';
+    return `✓ ${stock} en stock`;
   };
 
   return (
@@ -28,11 +28,11 @@ const ProductCard = ({ product, onClick }) => {
       <div className="ui-pc-img">
         {imgSrc ? <img src={imgSrc} alt={name} /> : '📷'}
         <span className={`ui-pc-type-badge ui-badge ui-badge--${type === 'SERVICE' ? 'service' : 'physical'}`}>
-          {type === 'SERVICE' ? 'SERVICE' : 'PHYSICAL'}
+          {type === 'SERVICE' ? 'SERVICIO' : 'FÍSICO'}
         </span>
         {outOfStock && (
           <div className="ui-pc-out-overlay">
-            <span className="ui-pc-out-label">Out of stock</span>
+            <span className="ui-pc-out-label">Sin stock</span>
           </div>
         )}
       </div>

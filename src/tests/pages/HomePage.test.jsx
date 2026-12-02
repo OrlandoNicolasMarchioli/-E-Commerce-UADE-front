@@ -61,7 +61,7 @@ describe('HomePage', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: /Todo lo que necesitás/ })).toBeInTheDocument();
     expect(await screen.findByRole('tab', { name: 'Tecnología' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Todas' })).toHaveAttribute('aria-selected', 'true');
     await waitForCards(); // deja terminar la carga de productos
   });
 

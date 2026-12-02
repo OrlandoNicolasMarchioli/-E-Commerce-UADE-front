@@ -9,14 +9,14 @@ describe('EmptyState', () => {
   });
 
   it('renders action button when provided', () => {
-    render(<EmptyState title="Empty" action={{ label: 'Shop Now', onClick: vi.fn() }} />);
-    expect(screen.getByText('Shop Now')).toBeInTheDocument();
+    render(<EmptyState title="Empty" action={{ label: 'Comprar ahora', onClick: vi.fn() }} />);
+    expect(screen.getByText('Comprar ahora')).toBeInTheDocument();
   });
 
   it('calls action onClick when button is clicked', () => {
     const onClick = vi.fn();
-    render(<EmptyState title="Empty" action={{ label: 'Shop Now', onClick }} />);
-    fireEvent.click(screen.getByText('Shop Now'));
+    render(<EmptyState title="Empty" action={{ label: 'Comprar ahora', onClick }} />);
+    fireEvent.click(screen.getByText('Comprar ahora'));
     expect(onClick).toHaveBeenCalled();
   });
 });

@@ -17,7 +17,7 @@ describe('CategoryStrip', () => {
 
   it('renders All chip', () => {
     render(<CategoryStrip categories={categories} onSelect={vi.fn()} />);
-    expect(screen.getByText('All')).toBeInTheDocument();
+    expect(screen.getByText('Todas')).toBeInTheDocument();
   });
 
   it('calls onSelect with category id when a category is clicked', () => {

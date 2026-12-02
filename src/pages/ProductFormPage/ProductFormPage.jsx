@@ -182,7 +182,7 @@ const ProductForm = ({ productId, categories, product, initialImages }) => {
           onAdd={(img) => setNewImages((list) => [...list, img])}
           onRemove={(index) => setNewImages((list) => list.filter((_, i) => i !== index))}
         />
-        <small>Podés subir una o más fotos (JPG, PNG o WebP, hasta 5 MB cada una).</small>
+        <small>Podés subir una o más fotos (JPG, PNG, GIF o WebP, hasta 5 MB cada una).</small>
       </div>
 
       <div className="p2-actions">
